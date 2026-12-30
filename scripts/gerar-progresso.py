@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
 Gera, a partir de docs/roadmap.json e docs/changelog.json:
-  - assets/progresso.svg  (painel de progresso do README)
+  - assets/progresso.svg     (painel de progresso do README.pt-BR.md)
+  - assets/progresso.en.svg  (o mesmo painel em inglês, do README.md)
   - ROADMAP.md
   - CHANGELOG.md
   - docs/index.html       (site do projeto, a partir de docs/site-template.html)
@@ -18,12 +19,24 @@ ICONE = {"feito": "✅", "testar": "🧪", "fazendo": "🔨", "planejado": "⬜"
 ROTULO = {"feito": "feito", "testar": "pronto, falta testar no jogo", "fazendo": "em andamento", "planejado": "planejado"}
 
 
+# Textos do painel em inglês (README.md). Fase nova no roadmap.json: acrescentar o nome aqui.
+FASE_EN = {"B": "Balance", "0": "Environment and mapping", "1": "Ghost ally", "2": "Shared run", "3": "Combat", "4": "Loot", "5": "Polish"}
+TEXTO = {
+    "pt": {"titulo": "Progresso do projeto", "versao": "versão {} · atualizado em {}", "geral": "geral", "fase": "FASE ", "trilha": "TRILHA",
+           "feito": "feito", "testar": "pronto, falta testar no jogo", "fazendo": "em andamento", "planejado": "planejado"},
+    "en": {"titulo": "Project progress", "versao": "version {} · updated on {}", "geral": "overall", "fase": "PHASE ", "trilha": "TRACK",
+           "feito": "done", "testar": "built, needs in-game testing", "fazendo": "in progress", "planejado": "planned"},
+}
+
+
 def progresso(fase):
     itens = fase["itens"]
     return sum(PESO[s] for s, _ in itens) / len(itens) if itens else 0.0
 
 
-def svg(dados):
+def svg(dados, idioma="pt"):
+    tx = TEXTO[idioma]
+    data = dados["atualizado"] if idioma == "pt" else "-".join(reversed(dados["atualizado"].split("/")))
     fases = dados["fases"]
     total = sum(progresso(f) * len(f["itens"]) for f in fases) / sum(len(f["itens"]) for f in fases)
     largura, linha, topo = 880, 46, 118
@@ -41,11 +54,11 @@ def svg(dados):
              '</defs>')
     p.append(f'<rect width="{largura}" height="{altura}" rx="16" fill="url(#fundo)"/>')
     p.append(f'<rect x="1" y="1" width="{largura-2}" height="{altura-2}" rx="15" fill="none" stroke="#4a2f25"/>')
-    p.append('<text x="32" y="46" fill="#eadbc8" font-size="22" font-weight="700">Progresso do projeto</text>')
-    p.append(f'<text x="32" y="72" fill="#a8927c" font-size="13">versão {escape(dados["versao"])} · atualizado em {escape(dados["atualizado"])}</text>')
+    p.append(f'<text x="32" y="46" fill="#eadbc8" font-size="22" font-weight="700">{tx["titulo"]}</text>')
+    p.append(f'<text x="32" y="72" fill="#a8927c" font-size="13">{escape(tx["versao"].format(dados["versao"], data))}</text>')
     # total
     p.append(f'<text x="{largura-32}" y="52" fill="#f2b04a" font-size="34" font-weight="800" text-anchor="end">{round(total*100)}%</text>')
-    p.append(f'<text x="{largura-32}" y="72" fill="#a8927c" font-size="12" text-anchor="end">geral</text>')
+    p.append(f'<text x="{largura-32}" y="72" fill="#a8927c" font-size="12" text-anchor="end">{tx["geral"]}</text>')
     p.append(f'<rect x="32" y="88" width="{largura-64}" height="6" rx="3" fill="#0c0706"/>')
     p.append(f'<rect x="32" y="88" width="{(largura-64)*total:.1f}" height="6" rx="3" fill="url(#fogo)"/>')
     for i, f in enumerate(fases):
@@ -56,9 +69,10 @@ def svg(dados):
         pt = testar * PESO["testar"] / len(f["itens"])
         prog = progresso(f)
         cor = "#5fe08a" if prog >= 0.999 else "#eadbc8"
-        rotulo = ("FASE " + f["id"]) if f["id"].isdigit() else "TRILHA"
+        rotulo = (tx["fase"] + f["id"]) if f["id"].isdigit() else tx["trilha"]
+        nome = f["nome"] if idioma == "pt" else FASE_EN.get(f["id"], f["nome"])
         p.append(f'<text x="32" y="{y+20}" fill="#e0763a" font-size="13" font-weight="700">{escape(rotulo)}</text>')
-        p.append(f'<text x="100" y="{y+20}" fill="{cor}" font-size="15" font-weight="600">{escape(f["nome"])}</text>')
+        p.append(f'<text x="100" y="{y+20}" fill="{cor}" font-size="15" font-weight="600">{escape(nome)}</text>')
         # Trilho e preenchimento: o preenchimento inteiro é uma pílula (cantos sempre redondos) recortada por
         # clipPath; dentro dela, os segmentos são retângulos retos com um filete escuro entre eles.
         n = len(f["itens"])
@@ -83,10 +97,10 @@ def svg(dados):
             p.append('</g>')
         p.append(f'<text x="{largura-32}" y="{y+21}" fill="#eadbc8" font-size="14" font-weight="700" text-anchor="end">{round(prog*100)}%</text>')
     yl = altura - 18
-    p.append(f'<rect x="32" y="{yl-10}" width="12" height="12" rx="3" fill="url(#fogo)"/><text x="50" y="{yl}" fill="#a8927c" font-size="12">feito</text>')
-    p.append(f'<rect x="100" y="{yl-10}" width="12" height="12" rx="3" fill="url(#teste)"/><text x="118" y="{yl}" fill="#a8927c" font-size="12">pronto, falta testar no jogo</text>')
-    p.append(f'<rect x="300" y="{yl-10}" width="12" height="12" rx="3" fill="url(#andamento)"/><text x="318" y="{yl}" fill="#a8927c" font-size="12">em andamento</text>')
-    p.append(f'<rect x="430" y="{yl-10}" width="12" height="12" rx="3" fill="#0c0706" stroke="#4a2f25"/><text x="448" y="{yl}" fill="#a8927c" font-size="12">planejado</text>')
+    p.append(f'<rect x="32" y="{yl-10}" width="12" height="12" rx="3" fill="url(#fogo)"/><text x="50" y="{yl}" fill="#a8927c" font-size="12">{tx["feito"]}</text>')
+    p.append(f'<rect x="100" y="{yl-10}" width="12" height="12" rx="3" fill="url(#teste)"/><text x="118" y="{yl}" fill="#a8927c" font-size="12">{tx["testar"]}</text>')
+    p.append(f'<rect x="300" y="{yl-10}" width="12" height="12" rx="3" fill="url(#andamento)"/><text x="318" y="{yl}" fill="#a8927c" font-size="12">{tx["fazendo"]}</text>')
+    p.append(f'<rect x="430" y="{yl-10}" width="12" height="12" rx="3" fill="#0c0706" stroke="#4a2f25"/><text x="448" y="{yl}" fill="#a8927c" font-size="12">{tx["planejado"]}</text>')
     p.append('</svg>')
     return "\n".join(p)
 
@@ -149,6 +163,8 @@ def main():
     os.makedirs(os.path.join(RAIZ, "assets"), exist_ok=True)
     with open(os.path.join(RAIZ, "assets", "progresso.svg"), "w", encoding="utf-8") as f:
         f.write(svg(dados))
+    with open(os.path.join(RAIZ, "assets", "progresso.en.svg"), "w", encoding="utf-8") as f:
+        f.write(svg(dados, "en"))
     with open(os.path.join(RAIZ, "ROADMAP.md"), "w", encoding="utf-8") as f:
         f.write(roadmap_md(dados))
     with open(os.path.join(RAIZ, "docs", "changelog.json"), encoding="utf-8") as f:
@@ -158,7 +174,7 @@ def main():
     with open(os.path.join(RAIZ, "docs", "index.html"), "w", encoding="utf-8") as f:
         f.write(site(dados, cl))
     total = sum(progresso(x) * len(x["itens"]) for x in dados["fases"]) / sum(len(x["itens"]) for x in dados["fases"])
-    print(f"OK: assets/progresso.svg, ROADMAP.md, CHANGELOG.md e docs/index.html ({round(total*100)}% geral)")
+    print(f"OK: assets/progresso.svg, assets/progresso.en.svg, ROADMAP.md, CHANGELOG.md e docs/index.html ({round(total*100)}% geral)")
 
 
 if __name__ == "__main__":

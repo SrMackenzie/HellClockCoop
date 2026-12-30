@@ -9,6 +9,9 @@ Autor: SrMackenzie. Guia do ambiente: `docs/DESENVOLVIMENTO.md`. Arquitetura e d
 - Não incluir no repositório nenhum arquivo, arte ou texto extraído do jogo (nem código decompilado).
   Imagens oficiais (README/site) só por link direto da loja Steam (`shared.akamai.steamstatic.com/.../1782460/...`),
   com crédito à Rogue Snail / Mad Mushroom; nunca baixar para o repositório nem pôr no pacote.
+  Exceção decidida pelo autor em 30/12/2026: cenas **já renderizadas** (GIF/imagem) em `assets/cenas/`, só para apresentar
+  o mod no README. Modelos, texturas, ícones e animações soltos continuam fora do repositório e do pacote.
+- README em inglês (`README.md`, página inicial) e em português (`README.pt-BR.md`): mudou um, mude o outro.
 - Só cooperativo: não mexer em conquistas, placares ou recursos online do jogo.
 - Progressão individual: cada jogador mantém o próprio save; o mod nunca escreve no save de outro.
 - Antes de qualquer teste, backup automático da pasta de save (o mod já faz ao iniciar; não remover).
@@ -33,7 +36,7 @@ Autor: SrMackenzie. Guia do ambiente: `docs/DESENVOLVIMENTO.md`. Arquitetura e d
    `codectest` e `atualizadortest`.
 2. Atualizar `docs/roadmap.json` e `docs/changelog.json`, depois `python scripts/gerar-progresso.py`.
 3. Atualizar `PluginVersion` em `Plugin.cs` e `Atualizador.Versao` (iguais), o LEIA-ME em `dist-template/` e, se for o
-   caso, README/ARQUITETURA.
+   caso, os dois READMEs e ARQUITETURA.
 4. Empacotar com `scripts/empacotar.py` (assina o manifesto), instalar as DLLs com `scripts\build.ps1 -Instalar`.
 5. Commit como SrMackenzie (e-mail noreply) e push para `SrMackenzie/HellClockCoop` (público, MIT).
 6. Release `v<versão>` com os anexos de `dist/release-v<versão>/` (o atualizador dos jogadores lê a última release).

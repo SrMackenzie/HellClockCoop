@@ -6,7 +6,8 @@ Obrigado pelo interesse no **Hell Clock Coop**! Este é um mod de fã, sem fins 
 ## Regras do projeto (não negociáveis)
 
 1. **Nada do jogo entra no repositório.** Nenhum arquivo, arte, texto, áudio ou código decompilado do Hell Clock.
-   O mod é só o nosso código e o carregador BepInEx.
+   O mod é só o nosso código e o carregador BepInEx. A única exceção são as cenas já renderizadas de `assets/cenas/`,
+   usadas só para apresentar o mod no README.
 2. **Só cooperativo.** Não mexer em conquistas, placares ou recursos online do jogo.
 3. **Progressão individual.** Cada jogador mantém o próprio save. O mod **nunca** escreve no save de outro jogador.
 4. **Backup antes de testar.** O plugin já copia a pasta de save a cada início; não remova isso.
