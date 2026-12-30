@@ -97,7 +97,29 @@ Middle mouse button (<kbd>R3</kbd> on a controller) marks a spot that the whole 
 </tr>
 </table>
 
-<sub>Scenes rendered outside the game from Hell Clock's own models, animations and levels to illustrate the mod. They are not screenshots, and the skill icons and numbers are examples.</sub>
+<sub>Scenes rendered outside the game from Hell Clock's own models, animations and levels to illustrate the mod. They are not screenshots, and the skill icons, names and numbers are examples. The menu screens below are recreated from the mod's code with the game's own interface pieces.</sub>
+
+### 🎛️ The co-op menu
+
+It opens inside the game with <kbd>F7</kbd> and is built from the game's own Options screen, so it looks like part of Hell Clock.
+
+**Find a party 🧪** · The **Salas** (Rooms) tab lists public rooms with the host, where the run is, the host's level and the free slots. Pick one and press Enter to join, even with the run in progress. Rooms you cannot join are greyed out, with the reason.
+
+<p align="center"><img src="assets/cenas/salas.gif" alt="Browsing the room list, picking a room and landing in the session with the other players" width="85%"></p>
+
+**Your settings** · The **Ajustes** (Settings) tab controls what you see and hear from your allies: names, health bars, off-screen arrows, damage number size and opacity, and skill volume.
+
+<p align="center"><img src="assets/cenas/ajustes.webp" alt="Settings tab open during a fight, with toggles and sliders for ally names, damage numbers and sounds" width="100%"></p>
+
+<details>
+<summary><b>The session tab, as the host sees it</b></summary>
+
+The **Sessão** (Session) tab is where you invite friends, kick players, rename the room, make it public or private, and leave.
+
+<p align="center"><img src="assets/cenas/sessao.webp" alt="Session tab with invite, allies, public room switch, room name, leave and echo mode" width="85%"></p>
+</details>
+
+### More details
 
 <details>
 <summary><b>👥 Joining: Steam invites and public rooms</b></summary>

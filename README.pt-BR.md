@@ -93,7 +93,29 @@ O botão do meio do mouse (<kbd>R3</kbd> no controle) marca um ponto que o grupo
 </tr>
 </table>
 
-<sub>Cenas renderizadas fora do jogo com os modelos, as animações e os cenários do próprio Hell Clock, para ilustrar o mod. Não são capturas de tela, e os ícones de skill e os números são exemplos.</sub>
+<sub>Cenas renderizadas fora do jogo com os modelos, as animações e os cenários do próprio Hell Clock, para ilustrar o mod. Não são capturas de tela, e os ícones de skill, os nomes e os números são exemplos. As telas do menu, abaixo, foram recriadas a partir do código do mod, com as peças da interface do jogo.</sub>
+
+### 🎛️ O menu do coop
+
+Abre dentro do jogo com <kbd>F7</kbd> e é montado com as peças da própria tela de Opções, então parece parte do Hell Clock.
+
+**Ache um grupo 🧪** · A aba **Salas** mostra as salas públicas com o host, onde a run está, o nível do host e as vagas. Escolha uma e aperte Enter para entrar, até com a run em andamento. As salas em que você não pode entrar ficam apagadas, com o motivo.
+
+<p align="center"><img src="assets/cenas/salas.gif" alt="Percorrendo a lista de salas, escolhendo uma e entrando na sessão com os outros jogadores" width="85%"></p>
+
+**Seus ajustes** · A aba **Ajustes** controla o que você vê e ouve dos aliados: nomes, barra de vida, seta fora da tela, tamanho e opacidade dos números de dano, e volume das skills.
+
+<p align="center"><img src="assets/cenas/ajustes.webp" alt="Aba Ajustes aberta no meio de uma luta, com interruptores e barras para nomes, dano e sons dos aliados" width="100%"></p>
+
+<details>
+<summary><b>A aba Sessão, como o host vê</b></summary>
+
+Na aba **Sessão** você convida amigos, expulsa jogadores, muda o nome da sala, deixa a sala pública ou privada e sai do coop.
+
+<p align="center"><img src="assets/cenas/sessao.webp" alt="Aba Sessão com convite, aliados, sala pública, nome da sala, sair e modo eco" width="85%"></p>
+</details>
+
+### Mais detalhes
 
 <details>
 <summary><b>👥 Entrar: convite da Steam e salas públicas</b></summary>

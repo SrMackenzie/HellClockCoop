@@ -10,7 +10,7 @@ Gera, a partir de docs/roadmap.json e docs/changelog.json:
 Uso: python3 scripts/gerar-progresso.py
 Pesos: feito = 1, testar = 0,75 (pronto, falta confirmar no jogo), fazendo = 0,5, planejado = 0.
 """
-import json, os, re
+import json, math, os, re
 from xml.sax.saxutils import escape
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -22,9 +22,9 @@ ROTULO = {"feito": "feito", "testar": "pronto, falta testar no jogo", "fazendo":
 # Textos do painel em inglês (README.md). Fase nova no roadmap.json: acrescentar o nome aqui.
 FASE_EN = {"B": "Balance", "0": "Environment and mapping", "1": "Ghost ally", "2": "Shared run", "3": "Combat", "4": "Loot", "5": "Polish"}
 TEXTO = {
-    "pt": {"titulo": "Progresso do projeto", "versao": "versão {} · atualizado em {}", "geral": "geral", "fase": "FASE ", "trilha": "TRILHA",
+    "pt": {"versao": "versão {} · atualizado em {}", "geral": "geral", "fase": "fase ", "trilha": "trilha permanente",
            "feito": "feito", "testar": "pronto, falta testar no jogo", "fazendo": "em andamento", "planejado": "planejado"},
-    "en": {"titulo": "Project progress", "versao": "version {} · updated on {}", "geral": "overall", "fase": "PHASE ", "trilha": "TRACK",
+    "en": {"versao": "version {} · updated on {}", "geral": "overall", "fase": "phase ", "trilha": "permanent track",
            "feito": "done", "testar": "built, needs in-game testing", "fazendo": "in progress", "planejado": "planned"},
 }
 
@@ -35,72 +35,64 @@ def progresso(fase):
 
 
 def svg(dados, idioma="pt"):
+    """Mostrador de relógio com o total e, ao lado, uma linha por fase com um bloco por item do roadmap."""
     tx = TEXTO[idioma]
     data = dados["atualizado"] if idioma == "pt" else "-".join(reversed(dados["atualizado"].split("/")))
-    fases = dados["fases"]
-    total = sum(progresso(f) * len(f["itens"]) for f in fases) / sum(len(f["itens"]) for f in fases)
-    largura, linha, topo = 880, 46, 118
-    altura = topo + linha * len(fases) + 34
-    barra_x, barra_w = 300, 470
-    p = []
-    p.append(f'<svg xmlns="http://www.w3.org/2000/svg" width="{largura}" height="{altura}" viewBox="0 0 {largura} {altura}" '
-             'font-family="Georgia, \'Times New Roman\', serif">')
-    p.append('<defs>'
-             '<linearGradient id="fundo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d1210"/><stop offset="1" stop-color="#120a08"/></linearGradient>'
-             '<linearGradient id="fogo" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a2418"/><stop offset="1" stop-color="#e0763a"/></linearGradient>'
-             '<linearGradient id="teste" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b8862e"/><stop offset="1" stop-color="#f2b04a"/></linearGradient>'
-             '<pattern id="andamento" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
-             '<rect width="8" height="8" fill="#5a3a22"/><rect width="4" height="8" fill="#8a5a2e"/></pattern>'
-             '</defs>')
-    p.append(f'<rect width="{largura}" height="{altura}" rx="16" fill="url(#fundo)"/>')
-    p.append(f'<rect x="1" y="1" width="{largura-2}" height="{altura-2}" rx="15" fill="none" stroke="#4a2f25"/>')
-    p.append(f'<text x="32" y="46" fill="#eadbc8" font-size="22" font-weight="700">{tx["titulo"]}</text>')
-    p.append(f'<text x="32" y="72" fill="#a8927c" font-size="13">{escape(tx["versao"].format(dados["versao"], data))}</text>')
-    # total
-    p.append(f'<text x="{largura-32}" y="52" fill="#f2b04a" font-size="34" font-weight="800" text-anchor="end">{round(total*100)}%</text>')
-    p.append(f'<text x="{largura-32}" y="72" fill="#a8927c" font-size="12" text-anchor="end">{tx["geral"]}</text>')
-    p.append(f'<rect x="32" y="88" width="{largura-64}" height="6" rx="3" fill="#0c0706"/>')
-    p.append(f'<rect x="32" y="88" width="{(largura-64)*total:.1f}" height="6" rx="3" fill="url(#fogo)"/>')
+    # Fases em ordem e a trilha permanente (balanceamento) por último.
+    fases = sorted(dados["fases"], key=lambda f: (not f["id"].isdigit(), f["id"]))
+    n_itens = sum(len(f["itens"]) for f in fases)
+    total = sum(progresso(f) * len(f["itens"]) for f in fases) / n_itens
+    conta = {k: sum(1 for f in fases for s, _ in f["itens"] if s == k) for k in PESO}
+    largura, topo, linha = 880, 40, 50
+    altura = topo + linha * len(fases) + 74
+    cor = {"feito": "#e0763a", "testar": "#f2b04a", "fazendo": "#7a4a2a", "planejado": "#2c1a14"}
+    p = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{largura}" height="{altura}" viewBox="0 0 {largura} {altura}" '
+         'font-family="Georgia, \'Times New Roman\', serif">',
+         '<defs><linearGradient id="fundo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c0f0b"/><stop offset="1" stop-color="#0e0706"/></linearGradient>'
+         '<radialGradient id="brilho"><stop offset="0" stop-color="#e0763a" stop-opacity=".22"/><stop offset="1" stop-color="#e0763a" stop-opacity="0"/></radialGradient></defs>',
+         f'<rect x=".5" y=".5" width="{largura-1}" height="{altura-1}" rx="14" fill="url(#fundo)" stroke="#3a231a"/>']
+
+    # Mostrador: 60 traços, acesos até o total.
+    cx, cy, raio = 150, topo + linha * len(fases) / 2 - 8, 96
+    p.append(f'<circle cx="{cx}" cy="{cy}" r="{raio+34}" fill="url(#brilho)"/>')
+    acesos = round(total * 60)
+    for i in range(60):
+        ang = math.radians(i * 6 - 90)
+        dentro = raio - (15 if i % 5 == 0 else 9)
+        x1, y1, x2, y2 = (cx + dentro * math.cos(ang), cy + dentro * math.sin(ang), cx + raio * math.cos(ang), cy + raio * math.sin(ang))
+        p.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{"#f2b04a" if i < acesos else "#3a231a"}" '
+                 f'stroke-width="{3.4 if i % 5 == 0 else 2.2}" stroke-linecap="round"/>')
+    p.append(f'<text x="{cx}" y="{cy+14}" fill="#ffd27a" font-size="46" font-weight="700" text-anchor="middle">{round(total*100)}%</text>')
+    p.append(f'<text x="{cx}" y="{cy+36}" fill="#a8927c" font-size="14" text-anchor="middle">{tx["geral"]}</text>')
+    p.append(f'<text x="{cx}" y="{cy+raio+34}" fill="#a8927c" font-size="13" text-anchor="middle">{escape(tx["versao"].format(dados["versao"], data))}</text>')
+
+    # Uma linha por fase; cada bloco é um item, na ordem feito, testar, fazendo, planejado.
+    x0, larg = 312, 470
     for i, f in enumerate(fases):
         y = topo + i * linha
-        feitos = sum(1 for s, _ in f["itens"] if s == "feito")
-        testar = sum(1 for s, _ in f["itens"] if s == "testar")
-        pf = feitos / len(f["itens"])
-        pt = testar * PESO["testar"] / len(f["itens"])
-        prog = progresso(f)
-        cor = "#5fe08a" if prog >= 0.999 else "#eadbc8"
-        rotulo = (tx["fase"] + f["id"]) if f["id"].isdigit() else tx["trilha"]
+        if not f["id"].isdigit():
+            p.append(f'<line x1="{x0}" y1="{y-9}" x2="{largura-34}" y2="{y-9}" stroke="#3a231a"/>')
         nome = f["nome"] if idioma == "pt" else FASE_EN.get(f["id"], f["nome"])
-        p.append(f'<text x="32" y="{y+20}" fill="#e0763a" font-size="13" font-weight="700">{escape(rotulo)}</text>')
-        p.append(f'<text x="100" y="{y+20}" fill="{cor}" font-size="15" font-weight="600">{escape(nome)}</text>')
-        # Trilho e preenchimento: o preenchimento inteiro é uma pílula (cantos sempre redondos) recortada por
-        # clipPath; dentro dela, os segmentos são retângulos retos com um filete escuro entre eles.
-        n = len(f["itens"])
-        segs = [(sum(PESO[st] for st, _ in f["itens"] if st == chave) / n, cor_seg)
-                for chave, cor_seg in (("feito", "url(#fogo)"), ("testar", "url(#teste)"), ("fazendo", "url(#andamento)"))]
-        segs = [(frac, c) for frac, c in segs if frac > 0]
-        p.append(f'<rect x="{barra_x}" y="{y+8}" width="{barra_w}" height="16" rx="8" fill="#0c0706" stroke="#2a1a15"/>')
-        larg_total = barra_w * sum(frac for frac, _ in segs)
-        if larg_total > 0:
-            larg_total = max(larg_total, 16)
-            cid = f"barra{i}"
-            p.append(f'<clipPath id="{cid}"><rect x="{barra_x}" y="{y+8}" width="{larg_total:.1f}" height="16" rx="8"/></clipPath>')
-            p.append(f'<g clip-path="url(#{cid})">')
-            x = barra_x
-            for k, (frac, c) in enumerate(segs):
-                w = barra_w * frac if k < len(segs) - 1 else barra_x + larg_total - x
-                p.append(f'<rect x="{x:.1f}" y="{y+8}" width="{w:.1f}" height="16" fill="{c}"/>')
-                if k > 0:
-                    p.append(f'<rect x="{x-1:.1f}" y="{y+8}" width="2" height="16" fill="#0c0706" opacity="0.85"/>')
-                x += w
-            p.append(f'<rect x="{barra_x}" y="{y+9}" width="{larg_total:.1f}" height="5" fill="#fff" opacity="0.10"/>')
-            p.append('</g>')
-        p.append(f'<text x="{largura-32}" y="{y+21}" fill="#eadbc8" font-size="14" font-weight="700" text-anchor="end">{round(prog*100)}%</text>')
-    yl = altura - 18
-    p.append(f'<rect x="32" y="{yl-10}" width="12" height="12" rx="3" fill="url(#fogo)"/><text x="50" y="{yl}" fill="#a8927c" font-size="12">{tx["feito"]}</text>')
-    p.append(f'<rect x="100" y="{yl-10}" width="12" height="12" rx="3" fill="url(#teste)"/><text x="118" y="{yl}" fill="#a8927c" font-size="12">{tx["testar"]}</text>')
-    p.append(f'<rect x="300" y="{yl-10}" width="12" height="12" rx="3" fill="url(#andamento)"/><text x="318" y="{yl}" fill="#a8927c" font-size="12">{tx["fazendo"]}</text>')
-    p.append(f'<rect x="430" y="{yl-10}" width="12" height="12" rx="3" fill="#0c0706" stroke="#4a2f25"/><text x="448" y="{yl}" fill="#a8927c" font-size="12">{tx["planejado"]}</text>')
+        rotulo = (tx["fase"] + f["id"]) if f["id"].isdigit() else tx["trilha"]
+        prog = progresso(f)
+        p.append(f'<text x="{x0}" y="{y+13}" fill="#eadbc8" font-size="16" font-weight="700">{escape(nome)}'
+                 f'<tspan dx="10" fill="#8d7565" font-size="12.5" font-weight="400">{escape(rotulo)}</tspan></text>')
+        ordem = [k for k in ("feito", "testar", "fazendo", "planejado") for s, _ in f["itens"] if s == k]
+        vao = 3 if len(ordem) > 20 else 4
+        w = (larg - vao * (len(ordem) - 1)) / len(ordem)
+        for j, k in enumerate(ordem):
+            p.append(f'<rect x="{x0 + j*(w+vao):.1f}" y="{y+21}" width="{w:.1f}" height="10" rx="2.5" fill="{cor[k]}"/>')
+        p.append(f'<text x="{largura-34}" y="{y+31}" fill="{"#ffd27a" if prog >= 0.999 else "#eadbc8"}" font-size="17" font-weight="700" text-anchor="end">{round(prog*100)}%</text>')
+
+    # Legenda com a contagem de itens.
+    yl = altura - 26
+    p.append(f'<line x1="34" y1="{yl-26}" x2="{largura-34}" y2="{yl-26}" stroke="#3a231a"/>')
+    coluna = (largura - 68) / 4
+    for i, k in enumerate(("feito", "testar", "fazendo", "planejado")):
+        x = 34 + [0, 0.62, 2.02, 3.1][i] * coluna
+        borda = ' stroke="#5a3a2a"' if k == "planejado" else ""
+        p.append(f'<rect x="{x:.0f}" y="{yl-10}" width="12" height="12" rx="2.5" fill="{cor[k]}"{borda}/>'
+                 f'<text x="{x+19:.0f}" y="{yl+1}" fill="#cbb49c" font-size="13.5"><tspan font-weight="700" fill="#eadbc8">{conta[k]}</tspan> {tx[k]}</text>')
     p.append('</svg>')
     return "\n".join(p)
 

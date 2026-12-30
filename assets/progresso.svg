@@ -1,90 +1,174 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="474" viewBox="0 0 880 474" font-family="Georgia, 'Times New Roman', serif">
-<defs><linearGradient id="fundo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d1210"/><stop offset="1" stop-color="#120a08"/></linearGradient><linearGradient id="fogo" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a2418"/><stop offset="1" stop-color="#e0763a"/></linearGradient><linearGradient id="teste" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b8862e"/><stop offset="1" stop-color="#f2b04a"/></linearGradient><pattern id="andamento" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#5a3a22"/><rect width="4" height="8" fill="#8a5a2e"/></pattern></defs>
-<rect width="880" height="474" rx="16" fill="url(#fundo)"/>
-<rect x="1" y="1" width="878" height="472" rx="15" fill="none" stroke="#4a2f25"/>
-<text x="32" y="46" fill="#eadbc8" font-size="22" font-weight="700">Progresso do projeto</text>
-<text x="32" y="72" fill="#a8927c" font-size="13">versão 0.31.6 · atualizado em 26/11/2026</text>
-<text x="848" y="52" fill="#f2b04a" font-size="34" font-weight="800" text-anchor="end">72%</text>
-<text x="848" y="72" fill="#a8927c" font-size="12" text-anchor="end">geral</text>
-<rect x="32" y="88" width="816" height="6" rx="3" fill="#0c0706"/>
-<rect x="32" y="88" width="583.5" height="6" rx="3" fill="url(#fogo)"/>
-<text x="32" y="138" fill="#e0763a" font-size="13" font-weight="700">TRILHA</text>
-<text x="100" y="138" fill="#eadbc8" font-size="15" font-weight="600">Balanceamento</text>
-<rect x="300" y="126" width="470" height="16" rx="8" fill="#0c0706" stroke="#2a1a15"/>
-<clipPath id="barra0"><rect x="300" y="126" width="293.8" height="16" rx="8"/></clipPath>
-<g clip-path="url(#barra0)">
-<rect x="300.0" y="126" width="29.4" height="16" fill="url(#fogo)"/>
-<rect x="329.4" y="126" width="264.4" height="16" fill="url(#teste)"/>
-<rect x="328.4" y="126" width="2" height="16" fill="#0c0706" opacity="0.85"/>
-<rect x="300" y="127" width="293.8" height="5" fill="#fff" opacity="0.10"/>
-</g>
-<text x="848" y="139" fill="#eadbc8" font-size="14" font-weight="700" text-anchor="end">62%</text>
-<text x="32" y="184" fill="#e0763a" font-size="13" font-weight="700">FASE 0</text>
-<text x="100" y="184" fill="#5fe08a" font-size="15" font-weight="600">Ambiente e mapeamento</text>
-<rect x="300" y="172" width="470" height="16" rx="8" fill="#0c0706" stroke="#2a1a15"/>
-<clipPath id="barra1"><rect x="300" y="172" width="470.0" height="16" rx="8"/></clipPath>
-<g clip-path="url(#barra1)">
-<rect x="300.0" y="172" width="470.0" height="16" fill="url(#fogo)"/>
-<rect x="300" y="173" width="470.0" height="5" fill="#fff" opacity="0.10"/>
-</g>
-<text x="848" y="185" fill="#eadbc8" font-size="14" font-weight="700" text-anchor="end">100%</text>
-<text x="32" y="230" fill="#e0763a" font-size="13" font-weight="700">FASE 1</text>
-<text x="100" y="230" fill="#5fe08a" font-size="15" font-weight="600">Fantasma</text>
-<rect x="300" y="218" width="470" height="16" rx="8" fill="#0c0706" stroke="#2a1a15"/>
-<clipPath id="barra2"><rect x="300" y="218" width="470.0" height="16" rx="8"/></clipPath>
-<g clip-path="url(#barra2)">
-<rect x="300.0" y="218" width="470.0" height="16" fill="url(#fogo)"/>
-<rect x="300" y="219" width="470.0" height="5" fill="#fff" opacity="0.10"/>
-</g>
-<text x="848" y="231" fill="#eadbc8" font-size="14" font-weight="700" text-anchor="end">100%</text>
-<text x="32" y="276" fill="#e0763a" font-size="13" font-weight="700">FASE 2</text>
-<text x="100" y="276" fill="#eadbc8" font-size="15" font-weight="600">Mesma run</text>
-<rect x="300" y="264" width="470" height="16" rx="8" fill="#0c0706" stroke="#2a1a15"/>
-<clipPath id="barra3"><rect x="300" y="264" width="446.5" height="16" rx="8"/></clipPath>
-<g clip-path="url(#barra3)">
-<rect x="300.0" y="264" width="376.0" height="16" fill="url(#fogo)"/>
-<rect x="676.0" y="264" width="70.5" height="16" fill="url(#teste)"/>
-<rect x="675.0" y="264" width="2" height="16" fill="#0c0706" opacity="0.85"/>
-<rect x="300" y="265" width="446.5" height="5" fill="#fff" opacity="0.10"/>
-</g>
-<text x="848" y="277" fill="#eadbc8" font-size="14" font-weight="700" text-anchor="end">95%</text>
-<text x="32" y="322" fill="#e0763a" font-size="13" font-weight="700">FASE 3</text>
-<text x="100" y="322" fill="#eadbc8" font-size="15" font-weight="600">Combate</text>
-<rect x="300" y="310" width="470" height="16" rx="8" fill="#0c0706" stroke="#2a1a15"/>
-<clipPath id="barra4"><rect x="300" y="310" width="388.7" height="16" rx="8"/></clipPath>
-<g clip-path="url(#barra4)">
-<rect x="300.0" y="310" width="144.6" height="16" fill="url(#fogo)"/>
-<rect x="444.6" y="310" width="244.0" height="16" fill="url(#teste)"/>
-<rect x="443.6" y="310" width="2" height="16" fill="#0c0706" opacity="0.85"/>
-<rect x="300" y="311" width="388.7" height="5" fill="#fff" opacity="0.10"/>
-</g>
-<text x="848" y="323" fill="#eadbc8" font-size="14" font-weight="700" text-anchor="end">83%</text>
-<text x="32" y="368" fill="#e0763a" font-size="13" font-weight="700">FASE 4</text>
-<text x="100" y="368" fill="#eadbc8" font-size="15" font-weight="600">Loot</text>
-<rect x="300" y="356" width="470" height="16" rx="8" fill="#0c0706" stroke="#2a1a15"/>
-<clipPath id="barra5"><rect x="300" y="356" width="423.0" height="16" rx="8"/></clipPath>
-<g clip-path="url(#barra5)">
-<rect x="300.0" y="356" width="282.0" height="16" fill="url(#fogo)"/>
-<rect x="582.0" y="356" width="141.0" height="16" fill="url(#teste)"/>
-<rect x="581.0" y="356" width="2" height="16" fill="#0c0706" opacity="0.85"/>
-<rect x="300" y="357" width="423.0" height="5" fill="#fff" opacity="0.10"/>
-</g>
-<text x="848" y="369" fill="#eadbc8" font-size="14" font-weight="700" text-anchor="end">90%</text>
-<text x="32" y="414" fill="#e0763a" font-size="13" font-weight="700">FASE 5</text>
-<text x="100" y="414" fill="#eadbc8" font-size="15" font-weight="600">Polimento</text>
-<rect x="300" y="402" width="470" height="16" rx="8" fill="#0c0706" stroke="#2a1a15"/>
-<clipPath id="barra6"><rect x="300" y="402" width="267.6" height="16" rx="8"/></clipPath>
-<g clip-path="url(#barra6)">
-<rect x="300.0" y="402" width="52.2" height="16" fill="url(#fogo)"/>
-<rect x="352.2" y="402" width="195.8" height="16" fill="url(#teste)"/>
-<rect x="351.2" y="402" width="2" height="16" fill="#0c0706" opacity="0.85"/>
-<rect x="548.1" y="402" width="19.6" height="16" fill="url(#andamento)"/>
-<rect x="547.1" y="402" width="2" height="16" fill="#0c0706" opacity="0.85"/>
-<rect x="300" y="403" width="267.6" height="5" fill="#fff" opacity="0.10"/>
-</g>
-<text x="848" y="415" fill="#eadbc8" font-size="14" font-weight="700" text-anchor="end">57%</text>
-<rect x="32" y="446" width="12" height="12" rx="3" fill="url(#fogo)"/><text x="50" y="456" fill="#a8927c" font-size="12">feito</text>
-<rect x="100" y="446" width="12" height="12" rx="3" fill="url(#teste)"/><text x="118" y="456" fill="#a8927c" font-size="12">pronto, falta testar no jogo</text>
-<rect x="300" y="446" width="12" height="12" rx="3" fill="url(#andamento)"/><text x="318" y="456" fill="#a8927c" font-size="12">em andamento</text>
-<rect x="430" y="446" width="12" height="12" rx="3" fill="#0c0706" stroke="#4a2f25"/><text x="448" y="456" fill="#a8927c" font-size="12">planejado</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="464" viewBox="0 0 880 464" font-family="Georgia, 'Times New Roman', serif">
+<defs><linearGradient id="fundo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c0f0b"/><stop offset="1" stop-color="#0e0706"/></linearGradient><radialGradient id="brilho"><stop offset="0" stop-color="#e0763a" stop-opacity=".22"/><stop offset="1" stop-color="#e0763a" stop-opacity="0"/></radialGradient></defs>
+<rect x=".5" y=".5" width="879" height="463" rx="14" fill="url(#fundo)" stroke="#3a231a"/>
+<circle cx="150" cy="207.0" r="130" fill="url(#brilho)"/>
+<line x1="150.0" y1="126.0" x2="150.0" y2="111.0" stroke="#f2b04a" stroke-width="3.4" stroke-linecap="round"/>
+<line x1="159.1" y1="120.5" x2="160.0" y2="111.5" stroke="#f2b04a" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="168.1" y1="121.9" x2="170.0" y2="113.1" stroke="#f2b04a" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="176.9" y1="124.3" x2="179.7" y2="115.7" stroke="#f2b04a" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="185.4" y1="127.5" x2="189.0" y2="119.3" stroke="#f2b04a" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="190.5" y1="136.9" x2="198.0" y2="123.9" stroke="#f2b04a" stroke-width="3.4" stroke-linecap="round"/>
+<line x1="201.1" y1="136.6" x2="206.4" y2="129.3" stroke="#f2b04a" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="208.2" y1="142.3" x2="214.2" y2="135.7" stroke="#f2b04a" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="214.7" y1="148.8" x2="221.3" y2="142.8" stroke="#f2b04a" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="220.4" y1="155.9" x2="227.7" y2="150.6" stroke="#f2b04a" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="220.1" y1="166.5" x2="233.1" y2="159.0" stroke="#f2b04a" stroke-width="3.4" stroke-linecap="round"/>
+<line x1="229.5" y1="171.6" x2="237.7" y2="168.0" stroke="#f2b04a" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="232.7" y1="180.1" x2="241.3" y2="177.3" stroke="#f2b04a" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="235.1" y1="188.9" x2="243.9" y2="187.0" stroke="#f2b04a" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="236.5" y1="197.9" x2="245.5" y2="197.0" stroke="#f2b04a" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="231.0" y1="207.0" x2="246.0" y2="207.0" stroke="#f2b04a" stroke-width="3.4" stroke-linecap="round"/>
+<line x1="236.5" y1="216.1" x2="245.5" y2="217.0" stroke="#f2b04a" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="235.1" y1="225.1" x2="243.9" y2="227.0" stroke="#f2b04a" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="232.7" y1="233.9" x2="241.3" y2="236.7" stroke="#f2b04a" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="229.5" y1="242.4" x2="237.7" y2="246.0" stroke="#f2b04a" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="220.1" y1="247.5" x2="233.1" y2="255.0" stroke="#f2b04a" stroke-width="3.4" stroke-linecap="round"/>
+<line x1="220.4" y1="258.1" x2="227.7" y2="263.4" stroke="#f2b04a" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="214.7" y1="265.2" x2="221.3" y2="271.2" stroke="#f2b04a" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="208.2" y1="271.7" x2="214.2" y2="278.3" stroke="#f2b04a" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="201.1" y1="277.4" x2="206.4" y2="284.7" stroke="#f2b04a" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="190.5" y1="277.1" x2="198.0" y2="290.1" stroke="#f2b04a" stroke-width="3.4" stroke-linecap="round"/>
+<line x1="185.4" y1="286.5" x2="189.0" y2="294.7" stroke="#f2b04a" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="176.9" y1="289.7" x2="179.7" y2="298.3" stroke="#f2b04a" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="168.1" y1="292.1" x2="170.0" y2="300.9" stroke="#f2b04a" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="159.1" y1="293.5" x2="160.0" y2="302.5" stroke="#f2b04a" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="150.0" y1="288.0" x2="150.0" y2="303.0" stroke="#f2b04a" stroke-width="3.4" stroke-linecap="round"/>
+<line x1="140.9" y1="293.5" x2="140.0" y2="302.5" stroke="#f2b04a" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="131.9" y1="292.1" x2="130.0" y2="300.9" stroke="#f2b04a" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="123.1" y1="289.7" x2="120.3" y2="298.3" stroke="#f2b04a" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="114.6" y1="286.5" x2="111.0" y2="294.7" stroke="#f2b04a" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="109.5" y1="277.1" x2="102.0" y2="290.1" stroke="#f2b04a" stroke-width="3.4" stroke-linecap="round"/>
+<line x1="98.9" y1="277.4" x2="93.6" y2="284.7" stroke="#f2b04a" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="91.8" y1="271.7" x2="85.8" y2="278.3" stroke="#f2b04a" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="85.3" y1="265.2" x2="78.7" y2="271.2" stroke="#f2b04a" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="79.6" y1="258.1" x2="72.3" y2="263.4" stroke="#f2b04a" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="79.9" y1="247.5" x2="66.9" y2="255.0" stroke="#f2b04a" stroke-width="3.4" stroke-linecap="round"/>
+<line x1="70.5" y1="242.4" x2="62.3" y2="246.0" stroke="#f2b04a" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="67.3" y1="233.9" x2="58.7" y2="236.7" stroke="#f2b04a" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="64.9" y1="225.1" x2="56.1" y2="227.0" stroke="#3a231a" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="63.5" y1="216.1" x2="54.5" y2="217.0" stroke="#3a231a" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="69.0" y1="207.0" x2="54.0" y2="207.0" stroke="#3a231a" stroke-width="3.4" stroke-linecap="round"/>
+<line x1="63.5" y1="197.9" x2="54.5" y2="197.0" stroke="#3a231a" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="64.9" y1="188.9" x2="56.1" y2="187.0" stroke="#3a231a" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="67.3" y1="180.1" x2="58.7" y2="177.3" stroke="#3a231a" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="70.5" y1="171.6" x2="62.3" y2="168.0" stroke="#3a231a" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="79.9" y1="166.5" x2="66.9" y2="159.0" stroke="#3a231a" stroke-width="3.4" stroke-linecap="round"/>
+<line x1="79.6" y1="155.9" x2="72.3" y2="150.6" stroke="#3a231a" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="85.3" y1="148.8" x2="78.7" y2="142.8" stroke="#3a231a" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="91.8" y1="142.3" x2="85.8" y2="135.7" stroke="#3a231a" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="98.9" y1="136.6" x2="93.6" y2="129.3" stroke="#3a231a" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="109.5" y1="136.9" x2="102.0" y2="123.9" stroke="#3a231a" stroke-width="3.4" stroke-linecap="round"/>
+<line x1="114.6" y1="127.5" x2="111.0" y2="119.3" stroke="#3a231a" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="123.1" y1="124.3" x2="120.3" y2="115.7" stroke="#3a231a" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="131.9" y1="121.9" x2="130.0" y2="113.1" stroke="#3a231a" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="140.9" y1="120.5" x2="140.0" y2="111.5" stroke="#3a231a" stroke-width="2.2" stroke-linecap="round"/>
+<text x="150" y="221.0" fill="#ffd27a" font-size="46" font-weight="700" text-anchor="middle">72%</text>
+<text x="150" y="243.0" fill="#a8927c" font-size="14" text-anchor="middle">geral</text>
+<text x="150" y="337.0" fill="#a8927c" font-size="13" text-anchor="middle">versão 0.31.6 · atualizado em 26/11/2026</text>
+<text x="312" y="53" fill="#eadbc8" font-size="16" font-weight="700">Ambiente e mapeamento<tspan dx="10" fill="#8d7565" font-size="12.5" font-weight="400">fase 0</tspan></text>
+<rect x="312.0" y="61" width="75.0" height="10" rx="2.5" fill="#e0763a"/>
+<rect x="391.0" y="61" width="75.0" height="10" rx="2.5" fill="#e0763a"/>
+<rect x="470.0" y="61" width="75.0" height="10" rx="2.5" fill="#e0763a"/>
+<rect x="549.0" y="61" width="75.0" height="10" rx="2.5" fill="#e0763a"/>
+<rect x="628.0" y="61" width="75.0" height="10" rx="2.5" fill="#e0763a"/>
+<rect x="707.0" y="61" width="75.0" height="10" rx="2.5" fill="#e0763a"/>
+<text x="846" y="71" fill="#ffd27a" font-size="17" font-weight="700" text-anchor="end">100%</text>
+<text x="312" y="103" fill="#eadbc8" font-size="16" font-weight="700">Fantasma<tspan dx="10" fill="#8d7565" font-size="12.5" font-weight="400">fase 1</tspan></text>
+<rect x="312.0" y="111" width="90.8" height="10" rx="2.5" fill="#e0763a"/>
+<rect x="406.8" y="111" width="90.8" height="10" rx="2.5" fill="#e0763a"/>
+<rect x="501.6" y="111" width="90.8" height="10" rx="2.5" fill="#e0763a"/>
+<rect x="596.4" y="111" width="90.8" height="10" rx="2.5" fill="#e0763a"/>
+<rect x="691.2" y="111" width="90.8" height="10" rx="2.5" fill="#e0763a"/>
+<text x="846" y="121" fill="#ffd27a" font-size="17" font-weight="700" text-anchor="end">100%</text>
+<text x="312" y="153" fill="#eadbc8" font-size="16" font-weight="700">Mesma run<tspan dx="10" fill="#8d7565" font-size="12.5" font-weight="400">fase 2</tspan></text>
+<rect x="312.0" y="161" width="90.8" height="10" rx="2.5" fill="#e0763a"/>
+<rect x="406.8" y="161" width="90.8" height="10" rx="2.5" fill="#e0763a"/>
+<rect x="501.6" y="161" width="90.8" height="10" rx="2.5" fill="#e0763a"/>
+<rect x="596.4" y="161" width="90.8" height="10" rx="2.5" fill="#e0763a"/>
+<rect x="691.2" y="161" width="90.8" height="10" rx="2.5" fill="#f2b04a"/>
+<text x="846" y="171" fill="#eadbc8" font-size="17" font-weight="700" text-anchor="end">95%</text>
+<text x="312" y="203" fill="#eadbc8" font-size="16" font-weight="700">Combate<tspan dx="10" fill="#8d7565" font-size="12.5" font-weight="400">fase 3</tspan></text>
+<rect x="312.0" y="211" width="32.5" height="10" rx="2.5" fill="#e0763a"/>
+<rect x="348.5" y="211" width="32.5" height="10" rx="2.5" fill="#e0763a"/>
+<rect x="384.9" y="211" width="32.5" height="10" rx="2.5" fill="#e0763a"/>
+<rect x="421.4" y="211" width="32.5" height="10" rx="2.5" fill="#e0763a"/>
+<rect x="457.8" y="211" width="32.5" height="10" rx="2.5" fill="#f2b04a"/>
+<rect x="494.3" y="211" width="32.5" height="10" rx="2.5" fill="#f2b04a"/>
+<rect x="530.8" y="211" width="32.5" height="10" rx="2.5" fill="#f2b04a"/>
+<rect x="567.2" y="211" width="32.5" height="10" rx="2.5" fill="#f2b04a"/>
+<rect x="603.7" y="211" width="32.5" height="10" rx="2.5" fill="#f2b04a"/>
+<rect x="640.2" y="211" width="32.5" height="10" rx="2.5" fill="#f2b04a"/>
+<rect x="676.6" y="211" width="32.5" height="10" rx="2.5" fill="#f2b04a"/>
+<rect x="713.1" y="211" width="32.5" height="10" rx="2.5" fill="#f2b04a"/>
+<rect x="749.5" y="211" width="32.5" height="10" rx="2.5" fill="#f2b04a"/>
+<text x="846" y="221" fill="#eadbc8" font-size="17" font-weight="700" text-anchor="end">83%</text>
+<text x="312" y="253" fill="#eadbc8" font-size="16" font-weight="700">Loot<tspan dx="10" fill="#8d7565" font-size="12.5" font-weight="400">fase 4</tspan></text>
+<rect x="312.0" y="261" width="90.8" height="10" rx="2.5" fill="#e0763a"/>
+<rect x="406.8" y="261" width="90.8" height="10" rx="2.5" fill="#e0763a"/>
+<rect x="501.6" y="261" width="90.8" height="10" rx="2.5" fill="#e0763a"/>
+<rect x="596.4" y="261" width="90.8" height="10" rx="2.5" fill="#f2b04a"/>
+<rect x="691.2" y="261" width="90.8" height="10" rx="2.5" fill="#f2b04a"/>
+<text x="846" y="271" fill="#eadbc8" font-size="17" font-weight="700" text-anchor="end">90%</text>
+<text x="312" y="303" fill="#eadbc8" font-size="16" font-weight="700">Polimento<tspan dx="10" fill="#8d7565" font-size="12.5" font-weight="400">fase 5</tspan></text>
+<rect x="312.0" y="311" width="10.1" height="10" rx="2.5" fill="#e0763a"/>
+<rect x="325.1" y="311" width="10.1" height="10" rx="2.5" fill="#e0763a"/>
+<rect x="338.3" y="311" width="10.1" height="10" rx="2.5" fill="#e0763a"/>
+<rect x="351.4" y="311" width="10.1" height="10" rx="2.5" fill="#e0763a"/>
+<rect x="364.6" y="311" width="10.1" height="10" rx="2.5" fill="#f2b04a"/>
+<rect x="377.7" y="311" width="10.1" height="10" rx="2.5" fill="#f2b04a"/>
+<rect x="390.8" y="311" width="10.1" height="10" rx="2.5" fill="#f2b04a"/>
+<rect x="404.0" y="311" width="10.1" height="10" rx="2.5" fill="#f2b04a"/>
+<rect x="417.1" y="311" width="10.1" height="10" rx="2.5" fill="#f2b04a"/>
+<rect x="430.2" y="311" width="10.1" height="10" rx="2.5" fill="#f2b04a"/>
+<rect x="443.4" y="311" width="10.1" height="10" rx="2.5" fill="#f2b04a"/>
+<rect x="456.5" y="311" width="10.1" height="10" rx="2.5" fill="#f2b04a"/>
+<rect x="469.7" y="311" width="10.1" height="10" rx="2.5" fill="#f2b04a"/>
+<rect x="482.8" y="311" width="10.1" height="10" rx="2.5" fill="#f2b04a"/>
+<rect x="495.9" y="311" width="10.1" height="10" rx="2.5" fill="#f2b04a"/>
+<rect x="509.1" y="311" width="10.1" height="10" rx="2.5" fill="#f2b04a"/>
+<rect x="522.2" y="311" width="10.1" height="10" rx="2.5" fill="#f2b04a"/>
+<rect x="535.4" y="311" width="10.1" height="10" rx="2.5" fill="#f2b04a"/>
+<rect x="548.5" y="311" width="10.1" height="10" rx="2.5" fill="#f2b04a"/>
+<rect x="561.6" y="311" width="10.1" height="10" rx="2.5" fill="#f2b04a"/>
+<rect x="574.8" y="311" width="10.1" height="10" rx="2.5" fill="#f2b04a"/>
+<rect x="587.9" y="311" width="10.1" height="10" rx="2.5" fill="#f2b04a"/>
+<rect x="601.1" y="311" width="10.1" height="10" rx="2.5" fill="#f2b04a"/>
+<rect x="614.2" y="311" width="10.1" height="10" rx="2.5" fill="#f2b04a"/>
+<rect x="627.3" y="311" width="10.1" height="10" rx="2.5" fill="#7a4a2a"/>
+<rect x="640.5" y="311" width="10.1" height="10" rx="2.5" fill="#7a4a2a"/>
+<rect x="653.6" y="311" width="10.1" height="10" rx="2.5" fill="#7a4a2a"/>
+<rect x="666.8" y="311" width="10.1" height="10" rx="2.5" fill="#2c1a14"/>
+<rect x="679.9" y="311" width="10.1" height="10" rx="2.5" fill="#2c1a14"/>
+<rect x="693.0" y="311" width="10.1" height="10" rx="2.5" fill="#2c1a14"/>
+<rect x="706.2" y="311" width="10.1" height="10" rx="2.5" fill="#2c1a14"/>
+<rect x="719.3" y="311" width="10.1" height="10" rx="2.5" fill="#2c1a14"/>
+<rect x="732.4" y="311" width="10.1" height="10" rx="2.5" fill="#2c1a14"/>
+<rect x="745.6" y="311" width="10.1" height="10" rx="2.5" fill="#2c1a14"/>
+<rect x="758.7" y="311" width="10.1" height="10" rx="2.5" fill="#2c1a14"/>
+<rect x="771.9" y="311" width="10.1" height="10" rx="2.5" fill="#2c1a14"/>
+<text x="846" y="321" fill="#eadbc8" font-size="17" font-weight="700" text-anchor="end">57%</text>
+<line x1="312" y1="331" x2="846" y2="331" stroke="#3a231a"/>
+<text x="312" y="353" fill="#eadbc8" font-size="16" font-weight="700">Balanceamento<tspan dx="10" fill="#8d7565" font-size="12.5" font-weight="400">trilha permanente</tspan></text>
+<rect x="312.0" y="361" width="25.6" height="10" rx="2.5" fill="#e0763a"/>
+<rect x="341.6" y="361" width="25.6" height="10" rx="2.5" fill="#f2b04a"/>
+<rect x="371.2" y="361" width="25.6" height="10" rx="2.5" fill="#f2b04a"/>
+<rect x="400.9" y="361" width="25.6" height="10" rx="2.5" fill="#f2b04a"/>
+<rect x="430.5" y="361" width="25.6" height="10" rx="2.5" fill="#f2b04a"/>
+<rect x="460.1" y="361" width="25.6" height="10" rx="2.5" fill="#f2b04a"/>
+<rect x="489.8" y="361" width="25.6" height="10" rx="2.5" fill="#f2b04a"/>
+<rect x="519.4" y="361" width="25.6" height="10" rx="2.5" fill="#f2b04a"/>
+<rect x="549.0" y="361" width="25.6" height="10" rx="2.5" fill="#f2b04a"/>
+<rect x="578.6" y="361" width="25.6" height="10" rx="2.5" fill="#f2b04a"/>
+<rect x="608.2" y="361" width="25.6" height="10" rx="2.5" fill="#f2b04a"/>
+<rect x="637.9" y="361" width="25.6" height="10" rx="2.5" fill="#f2b04a"/>
+<rect x="667.5" y="361" width="25.6" height="10" rx="2.5" fill="#f2b04a"/>
+<rect x="697.1" y="361" width="25.6" height="10" rx="2.5" fill="#2c1a14"/>
+<rect x="726.8" y="361" width="25.6" height="10" rx="2.5" fill="#2c1a14"/>
+<rect x="756.4" y="361" width="25.6" height="10" rx="2.5" fill="#2c1a14"/>
+<text x="846" y="371" fill="#eadbc8" font-size="17" font-weight="700" text-anchor="end">62%</text>
+<line x1="34" y1="412" x2="846" y2="412" stroke="#3a231a"/>
+<rect x="34" y="428" width="12" height="12" rx="2.5" fill="#e0763a"/><text x="53" y="439" fill="#cbb49c" font-size="13.5"><tspan font-weight="700" fill="#eadbc8">27</tspan> feito</text>
+<rect x="160" y="428" width="12" height="12" rx="2.5" fill="#f2b04a"/><text x="179" y="439" fill="#cbb49c" font-size="13.5"><tspan font-weight="700" fill="#eadbc8">44</tspan> pronto, falta testar no jogo</text>
+<rect x="444" y="428" width="12" height="12" rx="2.5" fill="#7a4a2a"/><text x="463" y="439" fill="#cbb49c" font-size="13.5"><tspan font-weight="700" fill="#eadbc8">3</tspan> em andamento</text>
+<rect x="663" y="428" width="12" height="12" rx="2.5" fill="#2c1a14" stroke="#5a3a2a"/><text x="682" y="439" fill="#cbb49c" font-size="13.5"><tspan font-weight="700" fill="#eadbc8">12</tspan> planejado</text>
 </svg>
