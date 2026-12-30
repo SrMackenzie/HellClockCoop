@@ -1,377 +1,410 @@
-<p align="center"><img src="assets/cenas/combate.gif" alt="Four players fighting the same horde in the Basement, each with their own damage color" width="100%"></p>
+<p align="center"><img src="assets/cenas/combate.gif" alt="Quatro jogadores contra a mesma horda no Subsolo, cada um com a sua cor de dano" width="100%"></p>
 
 <p align="center">
   <a href="https://store.steampowered.com/app/1782460/Hell_Clock/"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1782460/logo.png" alt="Hell Clock" width="320"></a>
 </p>
 
 <p align="center">
-  <img src="assets/coop.en.svg" alt="Co-op: fan mod, 2 to 4 players, same run, everyone on their own save" width="100%">
+  <img src="assets/coop.svg" alt="Co-op: mod de fã, 2 a 4 jogadores, mesma run, cada um no seu save" width="100%">
 </p>
 
-<p align="center"><b>English</b> · <a href="README.pt-BR.md">Português (Brasil)</a></p>
+<p align="center"><b>Português (Brasil)</b> · <a href="README.en.md">English</a></p>
 
 <p align="center">
-  <img alt="Version" src="https://img.shields.io/github/v/release/SrMackenzie/HellClockCoop?label=version&color=e0763a&style=for-the-badge&labelColor=1c0f0b">
-  <img alt="Status" src="https://img.shields.io/badge/status-playable%20alpha-8a2418?style=for-the-badge&labelColor=1c0f0b">
+  <img alt="Versão" src="https://img.shields.io/github/v/release/SrMackenzie/HellClockCoop?label=vers%C3%A3o&color=e0763a&style=for-the-badge&labelColor=1c0f0b">
+  <img alt="Status" src="https://img.shields.io/badge/status-alpha%20jog%C3%A1vel-8a2418?style=for-the-badge&labelColor=1c0f0b">
   <img alt="Hell Clock" src="https://img.shields.io/badge/Hell%20Clock-2.1.1.1-f2b04a?style=for-the-badge&labelColor=1c0f0b">
-  <img alt="Players" src="https://img.shields.io/badge/players-2%20to%204-5fe08a?style=for-the-badge&labelColor=1c0f0b">
+  <img alt="Jogadores" src="https://img.shields.io/badge/jogadores-2%20a%204-5fe08a?style=for-the-badge&labelColor=1c0f0b">
 </p>
 
 <p align="center">
-  <b>Play Hell Clock with your friends.</b> Same run, same enemies, everyone's skills on screen,<br>
-  and each player keeps their own progress on their own save.
+  <b>Jogue Hell Clock com os amigos.</b> Mesma run, mesmos inimigos, as skills de todos na tela,<br>
+  e cada um com a própria progressão, no próprio save.
 </p>
 
 <p align="center">
-  <a href="https://github.com/SrMackenzie/HellClockCoop/releases/latest"><img alt="Download the latest version" src="assets/baixar.en.svg" width="260"></a><br>
-  <sub>Grab <code>HellClockCoop-v&lt;version&gt;.zip</code> and follow the <a href="#-installation">installation</a> steps. After that, the mod updates itself.</sub>
+  <a href="https://github.com/SrMackenzie/HellClockCoop/releases/latest"><img alt="Baixar a última versão" src="assets/baixar.svg" width="260"></a><br>
+  <sub>Baixe o <code>HellClockCoop-v&lt;versão&gt;.zip</code> e siga a <a href="#-instalação">instalação</a>. Depois disso, o mod se atualiza sozinho.</sub>
 </p>
 
 <p align="center">
-  <a href="#-what-it-does">What it does</a> ·
-  <a href="#-installation">Installation</a> ·
-  <a href="#-how-to-play">How to play</a> ·
-  <a href="#%EF%B8%8F-difficulty">Difficulty</a> ·
-  <a href="#-help-balance-the-game">Help out</a> ·
-  <a href="#-progress">Progress</a> ·
-  <a href="#%EF%B8%8F-how-it-works">How it works</a>
+  <a href="#-o-que-ele-faz">O que ele faz</a> ·
+  <a href="#-instalação">Instalação</a> ·
+  <a href="#-como-jogar">Como jogar</a> ·
+  <a href="#%EF%B8%8F-dificuldade">Dificuldade</a> ·
+  <a href="#-ajude-a-calibrar-o-balanceamento">Ajude</a> ·
+  <a href="#-progresso">Progresso</a> ·
+  <a href="#%EF%B8%8F-como-funciona">Como funciona</a>
 </p>
 
 ---
 
 > [!IMPORTANT]
-> **Free, non-profit fan mod.** Not made or endorsed by Rogue Snail. The download contains only the mod's code and the
-> BepInEx loader, with no game files. Every player needs their own copy of Hell Clock on Steam.
+> **Mod de fã, gratuito e sem fins lucrativos.** Não é feito nem apoiado pela Rogue Snail. O download tem só o código do
+> mod e o carregador BepInEx, sem nenhum arquivo do jogo. Cada pessoa precisa ter o próprio Hell Clock na Steam.
 
-> [!NOTE]
-> **The mod's menus are in Brazilian Portuguese for now.** An English translation is planned. This page gives the
-> Portuguese label next to each option you need.
+## 🩸 O jogo
 
-## 🩸 The game
+**[Hell Clock](https://store.steampowered.com/app/1782460/Hell_Clock/)** é um ARPG roguelike brasileiro da **Rogue Snail**. Pajeú desce ao Purgatório durante a Guerra de
+Canudos, e o relógio do inferno não para. O jogo foi feito para uma pessoa só. Este mod leva até três amigos junto.
 
-**[Hell Clock](https://store.steampowered.com/app/1782460/Hell_Clock/)** is a Brazilian roguelike ARPG by **Rogue Snail**. Pajeú descends into Purgatory during the War of
-Canudos while the clock of hell keeps ticking. It was designed for one player. This mod brings up to three friends along.
+<p align="center"><img src="assets/cenas/grupo.webp" alt="Grupo de quatro jogadores, cada um com o próprio equipamento" width="100%"></p>
 
-<p align="center"><img src="assets/cenas/grupo.webp" alt="A party of four, each player in their own gear" width="100%"></p>
+## 🔥 O que ele faz
 
-## 🔥 What it does
-
-Features marked 🧪 are already in the mod and still need to be confirmed in game with two PCs.
+Os itens com 🧪 já estão no mod e ainda precisam ser confirmados no jogo com dois PCs.
 
 <table>
 <tr>
 <td width="50%" valign="top">
-<img src="assets/cenas/chefe.gif" alt="Three players fighting the Corta-Cabeças boss, with the party panel on the left" width="100%">
+<img src="assets/cenas/chefe.gif" alt="Três jogadores contra o Corta-Cabeças, com o painel de grupo à esquerda" width="100%">
 
-**⚔️ One fight, shared by everyone**
+**⚔️ Uma luta só, para todo mundo**
 
-Same enemies, elite affixes, health and deaths for the whole party. You see your allies' skills and their damage numbers, each in their own color. 🧪 Bosses have a health bar and take damage from every player.
+Os mesmos inimigos, afixos de elite, vida e mortes para o grupo inteiro. Você vê as skills dos aliados e os números de dano na cor de cada um. 🧪 Os chefes têm barra de vida e tomam dano de todos.
 
 </td>
 <td width="50%" valign="top">
-<img src="assets/cenas/reanimar.gif" alt="A player stands next to a downed ally, the ring fills and the ally gets up" width="100%">
+<img src="assets/cenas/reanimar.gif" alt="Um jogador para ao lado do aliado caído, o anel enche e o aliado levanta" width="100%">
 
-**🤝 Downed, not dead 🧪**
+**🤝 Caído, não morto 🧪**
 
-Stand still next to a downed ally and they get up with 30% health. Nobody came? They return on the next floor with half health. The run ends only when everyone is down.
+Fique parado ao lado do aliado caído e ele levanta com 30% da vida. Ninguém foi? Ele volta no próximo andar com metade da vida. A run só acaba quando todos caem.
 
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<img src="assets/cenas/teleporte.gif" alt="A player channels, vanishes in a beam of light and reappears next to an ally" width="100%">
+<img src="assets/cenas/teleporte.gif" alt="Um jogador canaliza, some num raio de luz e reaparece ao lado do aliado" width="100%">
 
-**⚡ Teleport to an ally 🧪**
+**⚡ Teleporte até o aliado 🧪**
 
-Press <kbd>T</kbd> out of combat, channel for 2 seconds and land next to your friend. It has a 60-second cooldown.
+Aperte <kbd>T</kbd> fora de combate, canalize por 2 segundos e apareça ao lado do amigo. A recarga é de 60 segundos.
 
 </td>
 <td width="50%" valign="top">
-<img src="assets/cenas/marcador.gif" alt="A player marks a chest on the ground and the others run to it" width="100%">
+<img src="assets/cenas/marcador.gif" alt="Um jogador marca um baú no chão e os outros correm até ele" width="100%">
 
-**📍 Ground marker 🧪**
+**📍 Marcador no chão 🧪**
 
-Middle mouse button (<kbd>R3</kbd> on a controller) marks a spot that the whole party sees for 5 seconds, with your name and color.
+O botão do meio do mouse (<kbd>R3</kbd> no controle) marca um ponto que o grupo todo vê por 5 segundos, com o seu nome e a sua cor.
 
 </td>
 </tr>
 </table>
 
-<sub>Scenes rendered outside the game from Hell Clock's own models, animations and levels to illustrate the mod. They are not screenshots, and the skill icons, names and numbers are examples. The menu screens below are recreated from the mod's code with the game's own interface pieces.</sub>
+<sub>Cenas renderizadas fora do jogo com os modelos, as animações e os cenários do próprio Hell Clock, para ilustrar o mod. Não são capturas de tela, e os ícones de skill, os nomes e os números são exemplos. As telas do menu, abaixo, foram recriadas a partir do código do mod, com as peças da interface do jogo.</sub>
 
-### 🎛️ The co-op menu
+### 🎛️ O menu do coop
 
-It opens inside the game with <kbd>F7</kbd> and is built from the game's own Options screen, so it looks like part of Hell Clock.
+Abre dentro do jogo com <kbd>F7</kbd> e é montado com as peças da própria tela de Opções, então parece parte do Hell Clock.
 
-**Find a party 🧪** · The **Salas** (Rooms) tab lists public rooms with the host, where the run is, the host's level and the free slots. Pick one and press Enter to join, even with the run in progress. Rooms you cannot join are greyed out, with the reason.
+**Ache um grupo 🧪** · A aba **Salas** mostra as salas públicas com o host, onde a run está, o nível do host e as vagas. Escolha uma e aperte Enter para entrar, até com a run em andamento. As salas em que você não pode entrar ficam apagadas, com o motivo.
 
-<p align="center"><img src="assets/cenas/salas.gif" alt="Browsing the room list, picking a room and landing in the session with the other players" width="85%"></p>
+<p align="center"><img src="assets/cenas/salas.gif" alt="Percorrendo a lista de salas, escolhendo uma e entrando na sessão com os outros jogadores" width="85%"></p>
 
-**Your settings** · The **Ajustes** (Settings) tab controls what you see and hear from your allies: names, health bars, off-screen arrows, damage number size and opacity, and skill volume.
+**Seus ajustes** · A aba **Ajustes** controla o que você vê e ouve dos aliados: nomes, barra de vida, seta fora da tela, tamanho e opacidade dos números de dano, e volume das skills.
 
-<p align="center"><img src="assets/cenas/ajustes.webp" alt="Settings tab open during a fight, with toggles and sliders for ally names, damage numbers and sounds" width="100%"></p>
+<p align="center"><img src="assets/cenas/ajustes.webp" alt="Aba Ajustes aberta no meio de uma luta, com interruptores e barras para nomes, dano e sons dos aliados" width="100%"></p>
 
 <details>
-<summary><b>The session tab, as the host sees it</b></summary>
+<summary><b>A aba Sessão, como o host vê</b></summary>
 
-The **Sessão** (Session) tab is where you invite friends, kick players, rename the room, make it public or private, and leave.
+Na aba **Sessão** você convida amigos, expulsa jogadores, muda o nome da sala, deixa a sala pública ou privada e sai do coop.
 
-<p align="center"><img src="assets/cenas/sessao.webp" alt="Session tab with invite, allies, public room switch, room name, leave and echo mode" width="85%"></p>
+<p align="center"><img src="assets/cenas/sessao.webp" alt="Aba Sessão com convite, aliados, sala pública, nome da sala, sair e modo eco" width="85%"></p>
 </details>
 
-### More details
+### Mais detalhes
 
 <details>
-<summary><b>👥 Joining: Steam invites and public rooms</b></summary>
+<summary><b>👥 Entrar: convite da Steam e salas públicas</b></summary>
 
-- **Steam invites** through the overlay or "Join Game" on a friend's profile. If the game is closed, it opens and joins by itself.
-- 🧪 **Room list**: a new co-op session is a public room, listed in the **Salas** (Rooms) tab for anyone on the same mod version, with the run's location, host level and free slots. You can join a run in progress or keep the room friends-only.
-- 🧪 **Version and DLC check** on joining. With or without the Cursed War DLC, you play acts 1 to 3 and Ascension together. Act 4 requires the DLC.
-- **Automatic updates**: the mod downloads new versions signed by the author, checks every file and rolls back if anything fails.
-</details>
-
-<details>
-<summary><b>🗺️ The same run</b></summary>
-
-- When the host enters a run, guests go along to the **same floor, map and spawn point**.
-- **One shared Hell Clock**: time gained by anyone goes to everyone.
-- 🧪 Players who join mid-run land on the host's floor.
-- 🧪 **Blood barriers** close for the whole party, and anyone far away is brought to the host.
-- 🧪 **Chests, vases, shrines and totems** are the same for everyone.
-- During co-op, the inventory, map and menus **do not pause** the game.
+- **Convite pela Steam**, pelo overlay ou pelo "Entrar no jogo" no perfil do amigo. Com o jogo fechado, ele abre e entra sozinho.
+- 🧪 **Lista de salas**: o coop nasce como sala pública e aparece na aba **Salas** de quem tem a mesma versão do mod, com o lugar da run, o nível do host e as vagas. Dá para entrar com a run em andamento, ou deixar a sala só para amigos.
+- 🧪 **Versão e DLC conferidas** na entrada. Com e sem a DLC Cursed War vocês jogam juntos os atos 1 a 3 e a Ascensão. O Ato 4 é só para quem tem a DLC.
+- **Atualização automática**: o mod baixa as versões novas assinadas pelo autor, confere cada arquivo e volta atrás se algo falhar.
 </details>
 
 <details>
-<summary><b>🎛️ Party panel and co-op menu</b></summary>
+<summary><b>🗺️ A mesma run</b></summary>
 
-- 🧪 **Party panel** on the left: health, conviction, equipped skills and up to 4 buffs and debuffs per player. The crown marks the host.
-- 🧪 **Allies on screen**: name and health bar overhead, a green arrow on the minimap and an arrow at the screen edge for anyone out of view.
-- 🧪 **Co-op menu** inside the game (<kbd>F7</kbd>), with the tabs **Sessão** (Session), **Salas** (Rooms), **Ajustes** (Settings) and **Novidades** (What's new).
-- 🧪 **Ally skill and hit sounds**, with their own volume.
-- **Echo mode** (<kbd>F8</kbd>): a ghost of you repeats everything 1 second later, so you can try the mod alone.
+- Quando o host entra numa run, os convidados vão junto, para o **mesmo andar, mapa e ponto de spawn**.
+- **Um só Hell Clock**: o tempo ganho por qualquer um vale para todos.
+- 🧪 Quem entra no meio da run cai no andar do host.
+- 🧪 **Barreiras de sangue** fecham para o grupo todo, e quem está longe é levado para perto do host.
+- 🧪 **Baús, vasos, santuários e totens** iguais para todos.
+- Com alguém no coop, inventário, mapa e menus **não pausam** o jogo.
 </details>
 
 <details>
-<summary><b>🛡️ Safe with strangers, and your progress stays yours</b></summary>
+<summary><b>🎛️ Painel de grupo e menu do coop</b></summary>
 
-- The mod **never writes to another player's save** and backs up yours every time the game starts.
-- Loot, gold, XP, relics and Blessings stay on **each player's own save**.
-- 🧪 **Progress lock**: you can only follow a run to dungeons and floors that you have already reached on your own save.
-- 🧪 **Block a player** from the Sessão or Salas tab: their rooms disappear from your list, and they are kicked whenever they try to join yours.
-- 🧪 Limits on time gained, enemies and chests per floor, checked against the game's own data.
+- 🧪 **Painel de grupo** à esquerda: vida, convicção, skills equipadas e até 4 buffs e debuffs de cada um. A coroa marca o host.
+- 🧪 **Aliados na tela**: nome e barra de vida sobre a cabeça, seta verde no minimapa e uma seta na borda para quem está fora da tela.
+- 🧪 **Menu do coop** dentro do jogo (<kbd>F7</kbd>), com as abas **Sessão**, **Salas**, **Ajustes** e **Novidades**.
+- 🧪 **Sons das skills e dos golpes** dos aliados, com volume próprio.
+- **Modo eco** (<kbd>F8</kbd>): um fantasma seu repete tudo com 1 segundo de atraso, para testar o mod sem amigo.
 </details>
 
-## 📦 Installation
+<details>
+<summary><b>🛡️ Seguro com desconhecidos, e o progresso é seu</b></summary>
 
-1. Download `HellClockCoop-v<version>.zip` from the **[latest release](https://github.com/SrMackenzie/HellClockCoop/releases/latest)** (under *Assets*).
-2. On Steam, right-click **Hell Clock → Manage → Browse local files**.
-3. Extract **everything** in the zip **into that folder**, next to `Hell Clock.exe`, replacing files if asked.
-4. Start the game through Steam. A **Coop** button appears in the top right corner of the save screen.
+- O mod **nunca escreve no save de outro jogador** e faz backup do seu toda vez que o jogo abre.
+- Loot, ouro, XP, relíquias e Bênçãos ficam **no save de cada um**.
+- 🧪 **Trava de progresso**: você só acompanha a run até masmorras e andares a que já chegou no próprio save.
+- 🧪 **Bloquear jogador** pela aba Sessão ou Salas: as salas dele somem da sua lista, e ele é expulso sempre que tentar entrar na sua.
+- 🧪 Tetos para tempo ganho, inimigos e baús por andar, conferidos com os dados do próprio jogo.
+</details>
+
+## 📦 Instalação
+
+1. Baixe o `HellClockCoop-v<versão>.zip` da **[última release](https://github.com/SrMackenzie/HellClockCoop/releases/latest)** (seção *Assets*).
+2. Na Steam, clique com o botão direito em **Hell Clock → Gerenciar → Procurar arquivos locais**.
+3. Extraia **todo** o conteúdo do zip **dentro dessa pasta**, ao lado do `Hell Clock.exe`, substituindo os arquivos.
+4. Abra o jogo pela Steam. O botão **Coop** aparece no canto superior direito da tela de saves.
 
 > [!TIP]
-> Everyone needs the **same version**. The mod updates itself when the game starts, so restarting the game is usually enough.
+> Todos precisam da **mesma versão**. O mod se atualiza ao abrir o jogo, então fechar e abrir de novo costuma resolver.
 
 <details>
-<summary><b>What the zip installs</b></summary>
+<summary><b>O que o zip instala</b></summary>
 
-| Path | What it is |
+| Caminho | O que é |
 |---|---|
-| `winhttp.dll`, `doorstop_config.ini` | BepInEx loader (UnityDoorstop) |
+| `winhttp.dll`, `doorstop_config.ini` | Carregador do BepInEx (UnityDoorstop) |
 | `BepInEx/core` | BepInEx 5.4.23.6 + HarmonyX |
-| `BepInEx/unstripped_corlib` | Full Mono base libraries for Windows (the game ships reduced ones) |
-| `BepInEx/plugins/HellClockCoop/HellClockCoop.dll` | The mod |
-| `BepInEx/patchers/HellClockCoop.Atualizador.dll` | Automatic updater (runs before the mod loads) |
+| `BepInEx/unstripped_corlib` | Bibliotecas base completas do Mono para Windows (o jogo vem com versões reduzidas) |
+| `BepInEx/plugins/HellClockCoop/HellClockCoop.dll` | O mod |
+| `BepInEx/patchers/HellClockCoop.Atualizador.dll` | Atualizador automático (roda antes do jogo carregar o mod) |
 
-Third-party licenses: `BepInEx/plugins/HellClockCoop/LICENCAS.txt`.
+Licenças de terceiros: `BepInEx/plugins/HellClockCoop/LICENCAS.txt`.
 </details>
 
 <details>
-<summary><b>How automatic updates work, and how to turn them off</b></summary>
+<summary><b>Como funciona a atualização automática, e como desligar</b></summary>
 
-On startup the mod checks the [releases page](https://github.com/SrMackenzie/HellClockCoop/releases) and installs a newer version without asking. It only accepts
-files signed by the author, and it only replaces the mod's folder and the updater itself. With no internet, or if GitHub
-takes longer than about 5 seconds, the game opens with the version you have. GitHub sees your IP address and mod version,
-as with any download.
+Ao abrir o jogo, o mod procura a versão nova na [página de releases](https://github.com/SrMackenzie/HellClockCoop/releases) e instala sem perguntar. Só aceita
+arquivos assinados pelo autor e só troca a pasta do mod e o próprio atualizador. Sem internet, ou se o GitHub demorar mais
+de uns 5 segundos, o jogo abre com a versão que você já tem. O GitHub vê o seu IP e a versão do mod, como em qualquer
+download.
 
-To turn it off, set `VerificarAoIniciar = false` under `[Atualizacao]` in
+Para desligar, use `VerificarAoIniciar = false` na seção `[Atualizacao]` de
 `BepInEx\config\br.srmackenzie.hellclockcoop.cfg`.
 </details>
 
 <details>
-<summary><b>Uninstall</b></summary>
+<summary><b>Desinstalar</b></summary>
 
-- **Disable without deleting:** rename `winhttp.dll` to `winhttp.dll.off`.
-- **Remove:** delete `winhttp.dll`, `doorstop_config.ini`, `.doorstop_version` and the `BepInEx` folder. Save backups are inside `BepInEx/HellClockCoop/`, so copy them first if you want to keep them.
-- Steam's "Verify integrity of game files" does **not** remove the mod.
+- **Desativar sem apagar:** renomeie `winhttp.dll` para `winhttp.dll.off`.
+- **Remover:** apague `winhttp.dll`, `doorstop_config.ini`, `.doorstop_version` e a pasta `BepInEx`
+  (copie antes os backups de save, se quiser).
+- "Verificar integridade dos arquivos" na Steam **não** remove o mod (ele só adiciona arquivos).
 </details>
 
-## 🎮 How to play
+## 🎮 Como jogar
 
-You need the Steam overlay turned on (*Steam → Settings → In Game*).
+O overlay da Steam precisa estar ligado (*Steam → Configurações → No jogo*).
 
-- **Host:** load a save, press <kbd>F7</kbd> and choose **Criar coop e convidar amigos** (Create co-op and invite friends).
-- **Guest:** accept the Steam invite, or pick a room in the **Salas** (Rooms) tab.
-- When the host enters a run, everyone goes along.
+- **Host:** entre num save, aperte <kbd>F7</kbd> e escolha **Criar coop e convidar amigos**.
+- **Convidado:** aceite o convite da Steam ou escolha uma sala na aba **Salas**.
+- Quando o host entra numa run, todos vão junto.
 
-| Keyboard and mouse | Controller | Action |
+| Teclado e mouse | Controle | Ação |
 |:-:|:-:|---|
-| <kbd>F7</kbd> | <kbd>View</kbd> | Co-op menu |
-| <kbd>T</kbd> | <kbd>D-pad ←</kbd> | Teleport to an ally. With two or more allies, press 1, 2 or 3 to choose |
-| Middle mouse button | <kbd>R3</kbd> | Mark a spot on the ground |
-| <kbd>F8</kbd> | | Echo mode, to try the mod alone |
-| <kbd>F10</kbd> | | What's new in the latest versions |
-| <kbd>F9</kbd> | | Save diagnostics |
+| <kbd>F7</kbd> | <kbd>View</kbd> | Menu do coop |
+| <kbd>T</kbd> | <kbd>D-pad ←</kbd> | Teleporte até o aliado. Com dois ou mais aliados, aperte 1, 2 ou 3 para escolher |
+| Botão do meio do mouse | <kbd>R3</kbd> | Marcar um ponto no chão |
+| <kbd>F8</kbd> | | Modo eco, para testar sem amigo |
+| <kbd>F10</kbd> | | Novidades das últimas versões |
+| <kbd>F9</kbd> | | Salvar diagnóstico |
 
 <details>
-<summary><b>Co-op rules in this version</b></summary>
+<summary><b>Regras do coop nesta versão</b></summary>
 
-- The host controls portals and starting or abandoning the run. To leave on your own, open the co-op menu, choose **Sair do coop** (Leave co-op), then use the game's menu.
-- Each time someone goes down, the Hell Clock loses 10 seconds.
-- Reviving takes 3 seconds, then 6 and 9 for the second and third time on the same floor. Getting hit slows it down. Moving or using a skill resets it.
-- If the host is down, a guest's portal takes the whole party.
-- The game keeps running while the co-op menu is open, so open it away from enemies.
+- Portais, início e abandono de run são do host. Para sair sozinho, abra o menu do coop, escolha **Sair do coop** e depois use o menu do jogo.
+- Cada queda tira 10 segundos do Hell Clock.
+- Reanimar leva 3 segundos, depois 6 e 9 na segunda e na terceira vez do mesmo andar. Golpe recebido atrasa. Andar ou usar skill zera.
+- Com o host caído, o portal de um convidado leva o grupo.
+- O jogo continua rodando com o menu do coop aberto, então abra longe dos inimigos.
 </details>
 
-## ⚖️ Difficulty
+## ⚖️ Dificuldade
 
-Co-op should be **a little harder than solo**: no free ride, no brick wall. The more players, the more enemies, the more
-health they have and the tighter the clock.
+O coop deve ser **um pouco mais difícil que o solo**: nem passeio, nem parede. Quanto mais gente, mais inimigos, mais vida
+eles têm e mais apertado fica o relógio.
 
-<p align="center"><img src="assets/cenas/dificuldade.webp" alt="Enemy count, enemy health and time gained with 1, 2, 3 and 4 players" width="100%"></p>
+<p align="center"><img src="assets/cenas/dificuldade.webp" alt="Quantidade de inimigos, vida dos inimigos e tempo ganho com 1, 2, 3 e 4 jogadores" width="100%"></p>
 
-<p align="center"><sub>Number of enemies · enemy health · time gained on the Hell Clock, with 1, 2, 3 and 4 players</sub></p>
+<p align="center"><sub>Quantidade de inimigos · vida dos inimigos · tempo ganho no Hell Clock, com 1, 2, 3 e 4 jogadores</sub></p>
 
 <details>
-<summary><b>All values</b></summary>
+<summary><b>Todos os valores</b></summary>
 
-| | 2 players | 3 players | 4 players |
+| | 2 jogadores | 3 jogadores | 4 jogadores |
 |---|:-:|:-:|:-:|
-| Enemy health | ×1.7 | ×2.4 | ×3.1 |
-| Boss health | ×1.8 | ×2.6 | ×3.4 |
-| Enemy damage | ×1.1 | ×1.2 | ×1.3 |
-| Number of enemies | ×1.2 | ×1.4 | ×1.6 |
-| Time gained on the Hell Clock | ×0.55 | ×0.40 | ×0.32 |
-| XP, gold, Soulstones and coins per drop | ×0.83 | ×0.71 | ×0.63 |
-| Gear | not reduced | not reduced | not reduced |
+| Vida dos inimigos | ×1,7 | ×2,4 | ×3,1 |
+| Vida dos chefes | ×1,8 | ×2,6 | ×3,4 |
+| Dano dos inimigos | ×1,1 | ×1,2 | ×1,3 |
+| Quantidade de inimigos | ×1,2 | ×1,4 | ×1,6 |
+| Tempo ganho no Hell Clock | ×0,55 | ×0,40 | ×0,32 |
+| XP, ouro, Soulstones e moedas de cada drop | ×0,83 | ×0,71 | ×0,63 |
+| Equipamento | sem redução | sem redução | sem redução |
 
-These are starting values, to be tuned with data from real runs. With more enemies per floor, each player's XP and gold
-stay close to solo (0.83 × 1.2 ≈ 1.0). Gear goes above solo on purpose: it is the reward for playing together. The values
-are fixed in the mod, so no player can change them, not even the host.
+São valores iniciais, a calibrar com os dados das runs. Como há mais inimigos por andar, o XP e o ouro de cada jogador
+ficam perto do solo (0,83 × 1,2 ≈ 1,0). O equipamento passa do solo de propósito: é o prêmio de jogar junto. Os valores
+são fixos no mod, e nenhum jogador muda, nem o host.
 </details>
 
-## 🙏 Help balance the game
+## 🙏 Ajude a calibrar o balanceamento
 
-Finding the right difficulty for 2, 3 and 4 players takes runs from many people. If you play with the mod, you can help:
+Acertar a dificuldade para 2, 3 e 4 jogadores exige runs de muita gente. Se você joga com o mod, pode ajudar:
 
-1. **Agree to send run summaries.** A window asks on first launch: click **Enviar resumos** (Send summaries).
-2. **Play solo too.** Solo runs are the baseline for comparison.
-3. **Tell us how it felt.** Open an [issue](https://github.com/SrMackenzie/HellClockCoop/issues) with the number of players, the difficulty and the floor. English is fine.
+1. **Aceite o envio dos resumos.** Uma janela pergunta na primeira vez: clique em **Enviar resumos**.
+2. **Jogue também sozinho.** As runs solo são a base de comparação.
+3. **Conte como foi.** Abra uma [issue](https://github.com/SrMackenzie/HellClockCoop/issues) com o número de jogadores, a dificuldade e o andar.
 
 <details>
-<summary><b>What is sent, and how to delete it</b></summary>
+<summary><b>O que é enviado, e como apagar (LGPD)</b></summary>
 
-Sending is optional and can be turned off at any time (`EnviarResumoAnonimo`, under `[Metricas]` in the config file). A
-summary holds only run data: time and enemies per floor, damage, deaths, downs and revives, level, difficulty, result,
-versions, date and time. It also carries a random installation id. It has **no name, SteamID, files or logs**.
+O envio é opcional e pode ser desligado a qualquer momento (`EnviarResumoAnonimo`, na seção `[Metricas]` do arquivo de
+configuração). O resumo tem só dados da run: tempo e inimigos por andar, dano, mortes, quedas e reanimações, nível,
+dificuldade, resultado, versões, data e hora. Leva também um id aleatório da instalação. **Não tem nome, SteamID, arquivos
+nem log.**
 
-Summaries go to a Firestore database used only by this mod, whose [rules](docs/firebase/firestore.rules) only allow
-creating them: nobody can read them over the internet. Google receives your IP address when you send, as with any
-connection, but it is not stored in the summary. Summaries are kept until balancing is finished and then deleted. To have
-yours deleted sooner, open an [issue](https://github.com/SrMackenzie/HellClockCoop/issues) with the contents of `BepInEx/HellClockCoop/instalacao.txt`.
+Os resumos vão para um banco Firestore exclusivo do mod, e as [regras](docs/firebase/firestore.rules) só permitem criar:
+ninguém lê pela internet. O Google recebe o seu IP no envio, como em qualquer conexão, mas ele não fica gravado no resumo.
+Os resumos são guardados até o fim da calibragem e depois apagados. Para apagar os seus antes disso, abra uma
+[issue](https://github.com/SrMackenzie/HellClockCoop/issues) com o conteúdo de `BepInEx/HellClockCoop/instalacao.txt`.
 </details>
 
-## 📈 Progress
+## 📈 Progresso
 
-<p align="center"><img src="assets/progresso.en.svg" alt="Progress by phase" width="880"></p>
+<p align="center"><img src="assets/progresso.svg" alt="Progresso por fase" width="880"></p>
 
-A phase only counts as done once it is confirmed running in the game on two PCs. The full plan is in the
-**[ROADMAP](ROADMAP.md)** and every version is in the **[CHANGELOG](CHANGELOG.md)**, both in Portuguese.
+Uma fase só conta como concluída depois de confirmada no jogo com dois PCs. O plano completo está no
+**[ROADMAP](ROADMAP.md)**, e as versões no **[CHANGELOG](CHANGELOG.md)**.
 
-## ⚙️ How it works
+## ⚙️ Como funciona
 
-The mod runs inside each player's game through **BepInEx 5** and changes its behavior with **HarmonyX** patches.
-Networking uses the Steamworks library that ships with the game: lobbies plus *SteamNetworkingMessages*, relayed by Steam.
-Each PC has **a single real player**, and allies are avatars.
+O mod roda dentro de cada jogo, via **BepInEx 5**, e altera o comportamento com patches **HarmonyX**. A rede usa o
+Steamworks que o próprio jogo já traz (lobbies + *SteamNetworkingMessages*, com relay da Steam). Cada máquina tem
+**um único jogador de verdade**; os aliados são avatares.
 
 ```mermaid
 flowchart LR
     subgraph H["🖥️ Host"]
-        HJ["Local player"]
-        HR["Run, floor, Hell Clock<br/>enemies with AI"]
-        HA["Ally avatars<br/>(enemy targets)"]
+        HJ["Jogador local"]
+        HR["Run, andar, Hell Clock<br/>inimigos com IA"]
+        HA["Avatares dos aliados<br/>(alvos dos inimigos)"]
     end
-    subgraph C["🖥️ Guest"]
-        CJ["Local player"]
-        CR["Run following the host<br/>replicas without AI"]
-        CA["Host avatar"]
+    subgraph C["🖥️ Convidado"]
+        CJ["Jogador local"]
+        CR["Run seguindo o host<br/>réplicas sem IA"]
+        CA["Avatar do host"]
     end
-    HR -- "floor plan · timer · enemy spawn/death/state · enemy skills" --> CR
-    CJ -- "hits on replicas" --> HR
-    HJ <-- "20 Hz snapshots · skill effects · damage numbers" --> CJ
-    HJ -. draws .-> CA
-    CJ -. draws .-> HA
+    HR -- "plano do andar · timer · spawn/morte/estado dos inimigos · skills dos inimigos" --> CR
+    CJ -- "golpes nas réplicas" --> HR
+    HJ <-- "snapshots 20 Hz · efeitos das skills · números de dano" --> CJ
+    HJ -. desenha .-> CA
+    CJ -. desenha .-> HA
 ```
 
-| Who decides | What |
+| Quem decide | O quê |
 |---|---|
-| **Host** | Floor, spawns, Hell Clock, enemies (AI, health, death), chests, end of the run |
-| **Each player** | Their own character, the damage they deal and take, loot, XP and save |
+| **Host** | Andar sorteado, spawn, Hell Clock, inimigos (IA, vida, morte), baús, fim da run |
+| **Cada jogador** | O próprio personagem, o próprio cálculo de dano, o dano que recebe, loot, XP e save |
 
 <details>
-<summary><b>Technical details</b></summary>
+<summary><b>Detalhes técnicos</b></summary>
 
-- **Managed stripping:** the game ships a reduced `mscorlib` that BepInEx cannot run on. The package includes the full Mono base libraries for Windows, and `tools/refcheck` makes sure the mod uses no API missing from the game.
-- **Avatars:** a clone of the character with all logic removed. Animation is synced by layer state, weight, parameters and torso bone rotation.
-- **Enemies:** the host numbers each enemy and sends its definition, type and rolled affixes. The guest creates the replica through the game's own `EnemyManager`, without AI. Guest hits are reported to the host. Deaths come from the host and trigger each player's local loot.
-- **Skills:** every effect starts in `GameplayFx.CreateFx` from an Addressables prefab with the same GUID in both games. The receiver creates a visual-only copy.
-- **Safety:** every patch target is checked at startup. If a game update removed one, nothing is patched.
-- **Updater:** a BepInEx preloader patcher that checks the author's RSA signature and the SHA-256 of every file, and rolls back if a check fails.
+- **Managed stripping:** o `mscorlib` do jogo vem reduzido e o BepInEx não sobe com ele. O pacote usa as bibliotecas
+  base completas do Mono para Windows em `BepInEx\unstripped_corlib` (`dll_search_path_override` no Doorstop).
+  O build compila contra as DLLs do próprio jogo, e `tools/refcheck` garante que nenhuma API removida é usada.
+- **Avatar:** clone do personagem com toda a lógica removida (ficam malhas, Animator, panos MagicaCloth e a seta do
+  minimapa). Animação sincronizada por estado de cada layer, peso, parâmetros e rotação dos ossos do tronco.
+- **Inimigos:** o host numera cada inimigo e manda definição, tipo e afixos já sorteados; o convidado cria a réplica
+  pelo próprio `EnemyManager`, sem IA. Golpes do convidado viram relatos ao host; a morte vem do host e dispara o
+  loot local de cada um. Quando um inimigo usa uma skill, a réplica repete a skill no convidado — se o alvo é ele,
+  o dano é calculado no jogo dele, com as defesas dele. Os ajustes que o jogo faz logo depois do spawn (invocação sem
+  loot, multiplicador de XP das ondas de sobrevivência, tesouro próprio da sobrevivência e das temporadas) vão junto
+  para a réplica.
+- **Skills:** todo efeito nasce em `GameplayFx.CreateFx` a partir de um prefab do Addressables, com o mesmo GUID nos
+  dois jogos. Quem recebe instancia uma cópia só visual (sem scripts, colisores ou som) presa ao avatar, ao inimigo
+  ou solta no mundo, com posição e partes internas transmitidas.
+- **Segurança:** todo alvo de patch é validado ao iniciar; se algum sumir numa atualização do jogo, nada é patcheado.
+- **Atualizador:** preloader patcher do BepInEx que, antes de o plugin carregar, baixa pela WinHTTP do Windows o
+  manifesto da última release, confere a assinatura RSA do autor e o SHA-256 de cada arquivo e troca só
+  `BepInEx\plugins\HellClockCoop\` e o próprio atualizador (guardando os arquivos substituídos e voltando atrás se a
+  conferência da instalação falhar).
 
-Every patch, message and decision is documented in [`docs/ARQUITETURA.md`](docs/ARQUITETURA.md) (in Portuguese).
+A documentação completa, com cada patch, mensagem e decisão, está em
+**[`docs/ARQUITETURA.md`](docs/ARQUITETURA.md)**.
 </details>
 
-## 🛠️ For developers
+## 🛠️ Para desenvolvedores
 
-C# on .NET Framework 4.x, BepInEx 5.4.23.6, HarmonyX, Unity 6000.0.60f1 (Mono). Code, comments and docs are in Brazilian Portuguese.
+C# em .NET Framework 4.x, BepInEx 5.4.23.6, HarmonyX, Unity 6000.0.60f1 (Mono). Código, comentários e documentação em português.
 
 <details>
-<summary><b>Build, test and package</b></summary>
+<summary><b>Compilar, testar e empacotar</b></summary>
 
 ```bash
-# build the plugin and the updater (.NET SDK 10, no NuGet)
-scripts/build.sh "<game>/Hell Clock_Data/Managed" "<BepInEx>/BepInEx/core"
+# compilar o plugin e o atualizador (.NET SDK 10, sem NuGet)
+scripts/build.sh "<jogo>/Hell Clock_Data/Managed" "<BepInEx>/BepInEx/core"
 
-# tests: network messages, APIs removed by stripping, updater
-dotnet run --project tools/codectest -c Release -p:HellClockManaged="<game>/Hell Clock_Data/Managed" -- build/HellClockCoop.dll
-dotnet run --project tools/refcheck -c Release -- "<game>/Hell Clock_Data/Managed" build/HellClockCoop.dll
-dotnet run --project tools/refcheck -c Release -- "<game>/BepInEx/unstripped_corlib" build/HellClockCoop.Atualizador.dll
-dotnet run --project tools/atualizadortest -c Release
+# testes
+dotnet run --project tools/codectest -c Release -p:HellClockManaged="<jogo>/Hell Clock_Data/Managed" -- build/HellClockCoop.dll  # mensagens
+dotnet run --project tools/refcheck -c Release -- "<jogo>/Hell Clock_Data/Managed" build/HellClockCoop.dll  # APIs removidas pelo stripping
+dotnet run --project tools/refcheck -c Release -- "<jogo>/BepInEx/unstripped_corlib" build/HellClockCoop.Atualizador.dll
+dotnet run --project tools/atualizadortest -c Release   # assinatura, manifesto e troca de arquivos do atualizador
 
-# player zip + release folder (manifest signed with a private key kept outside the repository)
+# zip para os jogadores + pasta da release (manifesto assinado com a chave privada local, fora do repositório)
 python3 scripts/empacotar.py --bepinex BepInEx_win_x64_5.4.23.6.zip --corlib <swyf-modding/Setup>/vendor/corlib
 
-# progress panels, ROADMAP, CHANGELOG and site, from docs/roadmap.json and docs/changelog.json
+# progresso (README + ROADMAP) a partir de docs/roadmap.json
 python3 scripts/gerar-progresso.py
 ```
 </details>
 
-Read **[CONTRIBUTING.md](CONTRIBUTING.md)** for the project rules and **[docs/DESENVOLVIMENTO.md](docs/DESENVOLVIMENTO.md)** for the environment setup.
+<details>
+<summary><b>Estrutura do repositório</b></summary>
 
-## 🧭 Sister project
+```
+src/HellClockCoop/
+├── Plugin.cs, PatchTargets.cs      entrada do BepInEx, versão, catálogo de alvos de patch
+├── CoopRuntime.cs                  laço principal, teclas, interface, modo eco
+├── Net/                            Steam (lobby, P2P), protocolo e mensagens
+├── Avatar/                         clone do jogador, animação, aparência
+├── Fase2/                          run compartilhada
+└── Fase3/                          inimigos, alvos, efeitos, dano, baús e quebráveis
+src/HellClockCoop.Atualizador/      atualizador automático (preloader patcher, WinHTTP, manifesto assinado)
+tools/codectest, tools/refcheck,
+tools/atualizadortest               testes
+tools/assinar                       chave e assinatura do manifesto da release
+scripts/                            build, empacotamento, progresso
+dist-template/                      LEIA-ME e licenças que vão no zip
+docs/                               arquitetura, desenvolvimento, roadmap.json
+```
+</details>
 
-**[Hell Clock: save reader and build maker](https://claude.ai/artifact/VUQi2ne8Ho6CN3ixZwLCUK)**, also by SrMackenzie. It
-reads your save, shows presets, relics and damage per skill for each run, and puts builds together (in Portuguese).
+Veja **[CONTRIBUTING.md](CONTRIBUTING.md)** para as regras do projeto e **[docs/DESENVOLVIMENTO.md](docs/DESENVOLVIMENTO.md)** para o ambiente.
 
-## 🤝 Credits
+## 🧭 Projeto irmão
 
-- **Author:** [SrMackenzie](https://github.com/SrMackenzie) · **Testing:** friends of the project
-- **Hell Clock** © Rogue Snail, published by Mad Mushroom. [Get the original on Steam](https://store.steampowered.com/app/1782460/Hell_Clock/).
-- [BepInEx](https://github.com/BepInEx/BepInEx) (LGPL-2.1) · [HarmonyX](https://github.com/BepInEx/HarmonyX) (MIT) · [UnityDoorstop](https://github.com/NeighTools/UnityDoorstop) (LGPL-2.1) · Mono libraries (MIT) via [swyf-modding/Setup](https://github.com/swyf-modding/Setup) · [ILSpy](https://github.com/icsharpcode/ILSpy) (MIT), used only locally for study
+**[Hell Clock: Leitor de Save e Montador de Builds](https://claude.ai/artifact/VUQi2ne8Ho6CN3ixZwLCUK)**, também de
+SrMackenzie. Lê o save, mostra presets, relicário e dano por skill de cada run, e monta builds.
 
-## 📜 License
+## 🤝 Créditos
 
-The mod's code is under the **[MIT license](LICENSE)** © 2026 SrMackenzie. Hell Clock and its names, art and content belong
-to Rogue Snail and are **not** covered by it. That includes the scenes in [`assets/cenas`](assets/cenas), rendered from the
-game's models only to present the mod. If the studio asks, they will be removed.
+- **Autor:** [SrMackenzie](https://github.com/SrMackenzie) · **Testes:** amigos testadores
+- **Hell Clock** © Rogue Snail, publicado pela Mad Mushroom. [Jogue o original na Steam](https://store.steampowered.com/app/1782460/Hell_Clock/).
+- [BepInEx](https://github.com/BepInEx/BepInEx) (LGPL-2.1) · [HarmonyX](https://github.com/BepInEx/HarmonyX) (MIT) · [UnityDoorstop](https://github.com/NeighTools/UnityDoorstop) (LGPL-2.1) · bibliotecas do Mono (MIT) via [swyf-modding/Setup](https://github.com/swyf-modding/Setup) · [ILSpy](https://github.com/icsharpcode/ILSpy) (MIT), usado só localmente para estudo
 
-<p align="center"><sub>Made with ⏳ and 🔥 by SrMackenzie · co-op only: the mod does not touch leaderboards or the game's online features.</sub></p>
+## 📜 Licença
+
+O código do mod está sob a **[licença MIT](LICENSE)** © 2026 SrMackenzie. Hell Clock, seus nomes, arte e conteúdo pertencem à
+Rogue Snail e **não** fazem parte desta licença. Isso inclui as cenas de [`assets/cenas`](assets/cenas), renderizadas com os
+modelos do jogo só para apresentar o mod. Se o estúdio pedir, elas saem.
+
+<p align="center"><sub>Feito com ⏳ e 🔥 por SrMackenzie · só cooperativo: o mod não mexe em placares nem recursos online do jogo.</sub></p>

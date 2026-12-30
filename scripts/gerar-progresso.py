@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
 Gera, a partir de docs/roadmap.json e docs/changelog.json:
-  - assets/progresso.svg     (painel de progresso do README.pt-BR.md)
-  - assets/progresso.en.svg  (o mesmo painel em inglês, do README.md)
+  - assets/progresso.svg     (painel de progresso do README.md)
+  - assets/progresso.en.svg  (o mesmo painel em inglês, do README.en.md)
   - ROADMAP.md
   - CHANGELOG.md
   - docs/index.html       (site do projeto, a partir de docs/site-template.html)
@@ -19,7 +19,7 @@ ICONE = {"feito": "✅", "testar": "🧪", "fazendo": "🔨", "planejado": "⬜"
 ROTULO = {"feito": "feito", "testar": "pronto, falta testar no jogo", "fazendo": "em andamento", "planejado": "planejado"}
 
 
-# Textos do painel em inglês (README.md). Fase nova no roadmap.json: acrescentar o nome aqui.
+# Textos do painel em inglês (README.en.md). Fase nova no roadmap.json: acrescentar o nome aqui.
 FASE_EN = {"B": "Balance", "0": "Environment and mapping", "1": "Ghost ally", "2": "Shared run", "3": "Combat", "4": "Loot", "5": "Polish"}
 TEXTO = {
     "pt": {"versao": "versão {} · atualizado em {}", "geral": "geral", "fase": "fase ", "trilha": "trilha permanente",

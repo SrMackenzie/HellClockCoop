@@ -11,7 +11,7 @@ Autor: SrMackenzie. Guia do ambiente: `docs/DESENVOLVIMENTO.md`. Arquitetura e d
   com crédito à Rogue Snail / Mad Mushroom; nunca baixar para o repositório nem pôr no pacote.
   Exceção decidida pelo autor em 30/12/2026: cenas **já renderizadas** (GIF/imagem) em `assets/cenas/`, só para apresentar
   o mod no README. Modelos, texturas, ícones e animações soltos continuam fora do repositório e do pacote.
-- README em inglês (`README.md`, página inicial) e em português (`README.pt-BR.md`): mudou um, mude o outro.
+- README em português (`README.md`, página inicial) e em inglês (`README.en.md`, secundário): mudou um, mude o outro.
 - Só cooperativo: não mexer em conquistas, placares ou recursos online do jogo.
 - Progressão individual: cada jogador mantém o próprio save; o mod nunca escreve no save de outro.
 - Antes de qualquer teste, backup automático da pasta de save (o mod já faz ao iniciar; não remover).
