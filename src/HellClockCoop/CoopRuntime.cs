@@ -96,6 +96,10 @@ namespace HellClockCoop
             {
                 AtualizarMenus(semPersonagem);
             }
+            catch (Exception e)
+            {
+                ErroNaParte(ParteDoLaco.Menus, e); // 0.31.7: sem isto, o erro subia para a Unity a cada quadro
+            }
             finally
             {
                 Desempenho.NoLaco = false;
@@ -104,6 +108,28 @@ namespace HellClockCoop
         }
 
         private int _errosMedidor;
+
+        // 0.31.7: erro de uma parte do laço, no log no máximo a cada 10 s por parte (o mesmo erro a cada quadro enchia o log).
+        private enum ParteDoLaco
+        {
+            Menus, Sessao, Run, Caido, Reanimacao, Teleporte, Inimigos, Objetos, Santuarios, Portas, Alvos, Fx, Danos, Sons, Golpes,
+            Escalonamento, Metricas, Envio, Personagem, AliadosNaTela, PainelGrupo, Marcadores, CaidoNaTela, Aquecimento, Total
+        }
+
+        private const float IntervaloLogErro = 10f;
+        private readonly float[] _proximoLogErro = new float[(int)ParteDoLaco.Total];
+        private readonly int[] _errosSuprimidos = new int[(int)ParteDoLaco.Total];
+
+        private void ErroNaParte(ParteDoLaco parte, Exception e)
+        {
+            int i = (int)parte;
+            float agora = Time.unscaledTime;
+            if (agora < _proximoLogErro[i]) { _errosSuprimidos[i]++; return; }
+            _proximoLogErro[i] = agora + IntervaloLogErro;
+            string repetidos = _errosSuprimidos[i] > 0 ? $" (+{_errosSuprimidos[i]} repetido(s) desde o último aviso)" : "";
+            _errosSuprimidos[i] = 0;
+            Plugin.Log.LogError($"[Coop] Erro em {parte}{repetidos}; o resto do mod segue: {e}");
+        }
 
         private void OnApplicationFocus(bool foco) => Desempenho.Recomecar(); // alt-tab não vira travada
         private void OnApplicationPause(bool pausa) => Desempenho.Recomecar();
@@ -154,47 +180,47 @@ namespace HellClockCoop
             PlayerController jogador = JogadorLocal();
             int cena = LocalPlayerSampler.CenaAtual();
 
-            try
-            {
-                _sessao.Atualizar(jogador, cena);
-                t = Desempenho.Somar(Desempenho.Parte.Rede, t);
-                Fase2.RunCompartilhada.Atualizar(jogador);
-                // O fantasma conta como aliado de pé (teste). Só a chave: o fantasma é recriado na troca de cena.
-                Fase2.JogadorCaido.EcoAtivo = _ecoAtivo;
-                Fase2.JogadorCaido.Atualizar(jogador);
-                Fase2.Reanimacao.Atualizar(jogador); // 0.16.0: reanimação do aliado caído
-                Fase2.TpAliado.Atualizar(jogador); // 0.29.0: canalização e pedido do TP até o aliado
-                t = Desempenho.Somar(Desempenho.Parte.Run, t);
-                Fase3.InimigosCompartilhados.Atualizar();
-                t = Desempenho.Somar(Desempenho.Parte.Inimigos, t);
-                Fase3.ObjetosCompartilhados.Atualizar();
-                t = Desempenho.Somar(Desempenho.Parte.Objetos, t);
-                Fase3.SantuariosCompartilhados.Atualizar();
-                t = Desempenho.Somar(Desempenho.Parte.Santuarios, t);
-                Fase3.PortasCompartilhadas.Atualizar();
-                t = Desempenho.Somar(Desempenho.Parte.Portas, t);
-                Fase3.AlvosAliados.Atualizar();
-                t = Desempenho.Somar(Desempenho.Parte.Alvos, t);
-                Fase3.FxCompartilhados.AvatarEco = _avatarEco;
-                Fase3.FxCompartilhados.Atualizar();
-                t = Desempenho.Somar(Desempenho.Parte.Fx, t);
-                Fase3.DanosVisiveis.Atualizar();
-                t = Desempenho.Somar(Desempenho.Parte.Danos, t);
-                Fase3.SonsAliados.Atualizar();
-                Fase3.GolpesVisiveis.Atualizar();
-                t = Desempenho.Somar(Desempenho.Parte.Sons, t);
-                Balanceamento.Escalonamento.Atualizar();
-                Balanceamento.Metricas.Atualizar(jogador);
-                Balanceamento.Envio.Atualizar();
-            }
-            catch (Exception e)
-            {
-                Plugin.Log.LogError($"[Sessão] Erro no laço de rede: {e}");
-            }
-            t = Desempenho.Somar(Desempenho.Parte.Balanceamento, t); // (com erro, o resto do quadro cai aqui)
+            // 0.31.7: cada parte com o próprio try. Antes era um try só para o laço inteiro: um erro que se repetisse em uma
+            // parte (a cada quadro) parava todas as seguintes (objetos, FX, danos, sons, métricas) e enchia o log com uma
+            // linha de erro por quadro. Agora a parte com erro é pulada só naquele quadro e o log repete no máximo a cada 10 s.
+            try { _sessao.Atualizar(jogador, cena); } catch (Exception e) { ErroNaParte(ParteDoLaco.Sessao, e); }
+            t = Desempenho.Somar(Desempenho.Parte.Rede, t);
+            try { Fase2.RunCompartilhada.Atualizar(jogador); } catch (Exception e) { ErroNaParte(ParteDoLaco.Run, e); }
+            // O fantasma conta como aliado de pé (teste). Só a chave: o fantasma é recriado na troca de cena.
+            Fase2.JogadorCaido.EcoAtivo = _ecoAtivo;
+            try { Fase2.JogadorCaido.Atualizar(jogador); } catch (Exception e) { ErroNaParte(ParteDoLaco.Caido, e); }
+            try { Fase2.Reanimacao.Atualizar(jogador); } catch (Exception e) { ErroNaParte(ParteDoLaco.Reanimacao, e); } // 0.16.0
+            try { Fase2.TpAliado.Atualizar(jogador); } catch (Exception e) { ErroNaParte(ParteDoLaco.Teleporte, e); } // 0.29.0
+            t = Desempenho.Somar(Desempenho.Parte.Run, t);
+            try { Fase3.InimigosCompartilhados.Atualizar(); } catch (Exception e) { ErroNaParte(ParteDoLaco.Inimigos, e); }
+            t = Desempenho.Somar(Desempenho.Parte.Inimigos, t);
+            try { Fase3.ObjetosCompartilhados.Atualizar(); } catch (Exception e) { ErroNaParte(ParteDoLaco.Objetos, e); }
+            t = Desempenho.Somar(Desempenho.Parte.Objetos, t);
+            try { Fase3.SantuariosCompartilhados.Atualizar(); } catch (Exception e) { ErroNaParte(ParteDoLaco.Santuarios, e); }
+            t = Desempenho.Somar(Desempenho.Parte.Santuarios, t);
+            try { Fase3.PortasCompartilhadas.Atualizar(); } catch (Exception e) { ErroNaParte(ParteDoLaco.Portas, e); }
+            t = Desempenho.Somar(Desempenho.Parte.Portas, t);
+            try { Fase3.AlvosAliados.Atualizar(); } catch (Exception e) { ErroNaParte(ParteDoLaco.Alvos, e); }
+            t = Desempenho.Somar(Desempenho.Parte.Alvos, t);
+            Fase3.FxCompartilhados.AvatarEco = _avatarEco;
+            try { Fase3.FxCompartilhados.Atualizar(); } catch (Exception e) { ErroNaParte(ParteDoLaco.Fx, e); }
+            t = Desempenho.Somar(Desempenho.Parte.Fx, t);
+            try { Fase3.DanosVisiveis.Atualizar(); } catch (Exception e) { ErroNaParte(ParteDoLaco.Danos, e); }
+            t = Desempenho.Somar(Desempenho.Parte.Danos, t);
+            try { Fase3.SonsAliados.Atualizar(); } catch (Exception e) { ErroNaParte(ParteDoLaco.Sons, e); }
+            try { Fase3.GolpesVisiveis.Atualizar(); } catch (Exception e) { ErroNaParte(ParteDoLaco.Golpes, e); }
+            t = Desempenho.Somar(Desempenho.Parte.Sons, t);
+            try { Balanceamento.Escalonamento.Atualizar(); } catch (Exception e) { ErroNaParte(ParteDoLaco.Escalonamento, e); }
+            try { Balanceamento.Metricas.Atualizar(jogador); } catch (Exception e) { ErroNaParte(ParteDoLaco.Metricas, e); }
+            try { Balanceamento.Envio.Atualizar(); } catch (Exception e) { ErroNaParte(ParteDoLaco.Envio, e); }
+            t = Desempenho.Somar(Desempenho.Parte.Balanceamento, t);
             try
             {
                 AtualizarPersonagem(jogador);
+            }
+            catch (Exception e)
+            {
+                ErroNaParte(ParteDoLaco.Personagem, e);
             }
             finally
             {
@@ -202,15 +228,15 @@ namespace HellClockCoop
             }
             // 0.31.3: cada peça da interface com aliados tem o seu detalhe no medidor (a soma segue na parte Interface).
             double d = t;
-            Interface.AliadosNaTela.Atualizar(_sessao, _avatarEco); // depois dos avatares: barra de vida e seta (0.14.0)
+            try { Interface.AliadosNaTela.Atualizar(_sessao, _avatarEco); } catch (Exception e) { ErroNaParte(ParteDoLaco.AliadosNaTela, e); } // barra de vida e seta (0.14.0)
             d = Desempenho.SomarDetalheEncadeado(Desempenho.Detalhe.BarrasESeta, d);
-            Interface.PainelGrupo.Atualizar(_sessao, _avatarEco); // painel de grupo à esquerda (0.27.0), com as peças do AliadosNaTela
+            try { Interface.PainelGrupo.Atualizar(_sessao, _avatarEco); } catch (Exception e) { ErroNaParte(ParteDoLaco.PainelGrupo, e); } // painel de grupo (0.27.0)
             d = Desempenho.SomarDetalheEncadeado(Desempenho.Detalhe.PainelDeGrupo, d);
-            Interface.Marcadores.Atualizar(_sessao, _avatarEco); // marcador no chão (0.17.0), com as peças do AliadosNaTela
+            try { Interface.Marcadores.Atualizar(_sessao, _avatarEco); } catch (Exception e) { ErroNaParte(ParteDoLaco.Marcadores, e); } // marcador no chão (0.17.0)
             d = Desempenho.SomarDetalheEncadeado(Desempenho.Detalhe.Marcador, d);
-            Interface.CaidoNaTela.Atualizar(); // faixa do jogador caído e aviso de queda (0.15.0)
+            try { Interface.CaidoNaTela.Atualizar(); } catch (Exception e) { ErroNaParte(ParteDoLaco.CaidoNaTela, e); } // faixa do caído (0.15.0)
             Desempenho.SomarDetalheEncadeado(Desempenho.Detalhe.TelaDoCaido, d);
-            AtualizarAquecimento(jogador); // 0.31.3: depois da interface do quadro (usa as listas dela)
+            try { AtualizarAquecimento(jogador); } catch (Exception e) { ErroNaParte(ParteDoLaco.Aquecimento, e); } // 0.31.3: depois da interface
             Desempenho.Somar(Desempenho.Parte.Interface, t);
         }
 

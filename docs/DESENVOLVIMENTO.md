@@ -70,6 +70,9 @@ dotnet run --project tools/refcheck -c Release -- "<jogo>/Hell Clock_Data/Manage
 dotnet run --project tools/refcheck -c Release -- "<jogo>/BepInEx/unstripped_corlib" build/HellClockCoop.Atualizador.dll
 # atualizador: assinatura, validação do manifesto e troca/volta dos arquivos
 dotnet run --project tools/atualizadortest -c Release
+# fuzz dos decodificadores de rede: pacotes aleatórios, cortados e com bytes trocados não podem travar nem estourar
+# (últimos argumentos: pastas onde achar as DLLs do jogo e do BepInEx)
+dotnet run --project tools/fuzzrede -c Release -p:HellClockManaged="<jogo>/Hell Clock_Data/Managed" -- build/HellClockCoop.dll 3000 "<jogo>/Hell Clock_Data/Managed" "<jogo>/BepInEx/core"
 ```
 
 ## Empacotar
